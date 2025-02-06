@@ -19,7 +19,7 @@ public class ExceptionFactory {
         return new ResourceNotFoundException(title, detail);
     }
 
-    public static EntityAlreadyExists customerAlreadyExistsException(String identifier){
+    public static EntityAlreadyExists entityAlreadyExistsException(String identifier){
         String title = messageSourceAccessor.getMessage(ERROR_RESOURCE_ALREADY_EXISTS_TITLE, new Object[] {identifier});
         String detail = messageSourceAccessor.getMessage(ERROR_RESOURCE_ALREADY_EXISTS_DETAIL, new Object[] {identifier});
 

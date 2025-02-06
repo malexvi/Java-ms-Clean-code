@@ -6,12 +6,18 @@ import com.aline.tcc.exception.ExceptionFactory;
 import com.aline.tcc.repository.order.OrderRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.GetMapping;
 
 @Service
 @RequiredArgsConstructor
 public class OrderServiceImpl implements OrderService {
 
     private final OrderRepository orderRepository;
+
+    @GetMapping("/teste")
+    public String teste() {
+        return "Está funcionando";
+    }
 
     @Override
     public void cadastrar(OrderRegistrationRequest pedido) {

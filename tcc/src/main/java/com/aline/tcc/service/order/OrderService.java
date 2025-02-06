@@ -7,4 +7,6 @@ public interface OrderService {
     void cadastrar(OrderRegistrationRequest pedido);
 
     Order findById(Long id);
+
+    String teste();
 }

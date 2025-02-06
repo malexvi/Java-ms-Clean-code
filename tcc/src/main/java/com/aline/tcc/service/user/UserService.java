@@ -1,10 +1,11 @@
 package com.aline.tcc.service.user;
 
 import com.aline.tcc.domain.dto.internal.UserRegistrationRequest;
-import jakarta.validation.Valid;
-import org.springframework.web.bind.annotation.RequestBody;
+import com.aline.tcc.domain.entity.User;
 
 public interface UserService {
 
-    void registerUser(@Valid @RequestBody UserRegistrationRequest request);
+    void registerUser(UserRegistrationRequest request);
+
+    User getUserByEmail(String email);
 }
