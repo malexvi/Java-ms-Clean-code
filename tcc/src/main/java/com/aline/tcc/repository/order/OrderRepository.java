@@ -1,4 +1,4 @@
-package com.aline.tcc.repository;
+package com.aline.tcc.repository.order;
 
 
 import com.aline.tcc.domain.entity.Order;

@@ -7,9 +7,9 @@ import org.springframework.http.HttpStatus;
 
 @EqualsAndHashCode(callSuper = true)
 @Getter
-public class CustomerAlreadyExistsException extends CustomHttpException {
+public class EntityAlreadyExists extends CustomHttpException {
 
-    public CustomerAlreadyExistsException(String title, String detail) {
+    public EntityAlreadyExists(String title, String detail) {
         super(title, detail, HttpStatus.BAD_REQUEST);
     }
 }
