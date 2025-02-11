@@ -19,6 +19,8 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 import java.io.IOException;
 import java.util.Date;
 
+import static com.aline.tcc.constants.SecurityConstants.*;
+
 @AllArgsConstructor
 public class AuthenticationFilter extends UsernamePasswordAuthenticationFilter {
 
@@ -47,9 +49,9 @@ public class AuthenticationFilter extends UsernamePasswordAuthenticationFilter {
         String token = JWT.create()
                 .withSubject(authentication.getName())
                 .withExpiresAt(new Date(System.currentTimeMillis() + 1000 * 60 * 10))
-                .sign(Algorithm.HMAC256("chaveSecreta"));
+                .sign(Algorithm.HMAC256(SECRET));
 
-        response.setHeader("Authorization", "Bearer " + token);
+        response.setHeader(HEADER_STRING_AUTHORIZATION, TOKEN_PREFIX_BEARER + token);
     }
 
     @Override

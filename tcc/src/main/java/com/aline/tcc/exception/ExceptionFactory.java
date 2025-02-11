@@ -1,5 +1,5 @@
 package com.aline.tcc.exception;
-import com.aline.tcc.exception.exeptions.EntityAlreadyExists;
+import com.aline.tcc.exception.exeptions.EntityAlreadyExistsException;
 import com.aline.tcc.exception.exeptions.ResourceNotFoundException;
 import com.aline.tcc.exception.util.MessageSourceAcessorLocal;
 import org.springframework.context.support.MessageSourceAccessor;
@@ -19,11 +19,11 @@ public class ExceptionFactory {
         return new ResourceNotFoundException(title, detail);
     }
 
-    public static EntityAlreadyExists entityAlreadyExistsException(String identifier){
+    public static EntityAlreadyExistsException entityAlreadyExistsException(String identifier){
         String title = messageSourceAccessor.getMessage(ERROR_RESOURCE_ALREADY_EXISTS_TITLE, new Object[] {identifier});
         String detail = messageSourceAccessor.getMessage(ERROR_RESOURCE_ALREADY_EXISTS_DETAIL, new Object[] {identifier});
 
-        return new EntityAlreadyExists(title, detail);
+        return new EntityAlreadyExistsException(title, detail);
     }
 
 }

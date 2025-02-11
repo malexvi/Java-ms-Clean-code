@@ -12,14 +12,12 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.stereotype.Component;
 
-import static com.aline.tcc.constants.PathConstants.LOGIN;
-import static com.aline.tcc.constants.PathConstants.USER;
-import static org.springframework.security.config.Customizer.withDefaults;
+import static com.aline.tcc.constants.PathConstants.*;
 
 @Component
 public class ProjectSecurityConfig {
 
-    private final String[] AUTHENTICATED_PATHS = {/*ACCOUNT, BALANCE, CARDS, LOANS*/};
+    private final String[] AUTHENTICATED_PATHS = {ORDER};
     private final String[] ALLOWED_PATHS = {LOGIN, USER};
 
     @Bean
@@ -31,7 +29,7 @@ public class ProjectSecurityConfig {
         http.cors(AbstractHttpConfigurer::disable);
 
         http.authorizeHttpRequests((request) -> request
-                .requestMatchers(AUTHENTICATED_PATHS).authenticated()
+                .requestMatchers("/order/teste").authenticated()
                 .requestMatchers(ALLOWED_PATHS).permitAll());
 
         http.formLogin(AbstractHttpConfigurer::disable);

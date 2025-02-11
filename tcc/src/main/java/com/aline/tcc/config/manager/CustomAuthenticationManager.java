@@ -16,6 +16,12 @@ import org.springframework.stereotype.Component;
 @AllArgsConstructor
 public class CustomAuthenticationManager implements AuthenticationManager {
 
+    /*Como o spring já possui um mecanismo de autenticação ↑ (AuthenticationManager)
+    * que processa as requisições POST para /login, não precisamos (poderíamos) definir
+    * uma API REST com o /login.
+    *   O AuthenticationManager é utilizado pelo Spring para autenticar o usuário mas mp mpssp caso
+    * Estamos utilizando uma implementação customizada*/
+
     private UserService userService;;
     private PasswordEncoder passwordEncoder;
 
@@ -26,7 +32,8 @@ public class CustomAuthenticationManager implements AuthenticationManager {
             if (!passwordEncoder.matches(authentication.getCredentials().toString(), user.getSenha())) {
                 throw new BadCredentialsException("Wrong e-mail or password.");
             }
-            return new UsernamePasswordAuthenticationToken(authentication.getName(), user.getSenha());
+            return new UsernamePasswordAuthenticationToken(user.getId(), user.getSenha());
+
         } catch (ResourceNotFoundException ex) {
             throw new BadCredentialsException("User not found", ex);
         }

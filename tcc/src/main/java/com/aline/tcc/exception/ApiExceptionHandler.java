@@ -3,7 +3,7 @@ package com.aline.tcc.exception;
 
 import com.aline.tcc.domain.dto.errors.ErrorResponse;
 import com.aline.tcc.domain.dto.errors.ValidationErrorResponse;
-import com.aline.tcc.exception.exeptions.EntityAlreadyExists;
+import com.aline.tcc.exception.exeptions.EntityAlreadyExistsException;
 import com.aline.tcc.exception.exeptions.InternalServerException;
 import com.aline.tcc.exception.exeptions.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;
@@ -55,8 +55,8 @@ public class ApiExceptionHandler {
         return new ResponseEntity<>(errorResponse, ex.getHttpStatus());
     }
 
-    @ExceptionHandler(EntityAlreadyExists.class)
-    public ResponseEntity<ErrorResponse> handleEntityAlreadyExistsException(EntityAlreadyExists ex) {
+    @ExceptionHandler(EntityAlreadyExistsException.class)
+    public ResponseEntity<ErrorResponse> handleEntityAlreadyExistsException(EntityAlreadyExistsException ex) {
         log.error(ex.getMessage());
         String title = ex.getTitle();
         String detail = ex.getDetail();
