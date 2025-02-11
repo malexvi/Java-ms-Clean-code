@@ -1,4 +1,4 @@
-package com.aline.tcc.domain.dto;
+package com.aline.tcc.domain.dto.internal;
 
 import com.aline.tcc.domain.entity.Prato;
 import com.aline.tcc.domain.enums.Status;
@@ -11,7 +11,7 @@ import java.util.List;
 @Builder
 @Data
 @AllArgsConstructor
-public class CreateOrderRequest {
+public class OrderRegistrationRequest {
 
     private Long userId;
 
