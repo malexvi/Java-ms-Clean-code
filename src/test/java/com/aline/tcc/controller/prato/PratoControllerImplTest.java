@@ -1,8 +1,15 @@
 package com.aline.tcc.controller.prato;
 
+import static com.aline.tcc.constants.PathConstants.PRATO;
+import static org.hamcrest.Matchers.hasKey;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
 import com.aline.tcc.domain.dto.internal.CriarPratoRequest;
 import com.aline.tcc.domain.enums.Categoria;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import jakarta.transaction.Transactional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,12 +21,6 @@ import org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfig
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
-
-import static com.aline.tcc.constants.PathConstants.PRATO;
-import static org.hamcrest.Matchers.hasKey;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @AutoConfigureMockMvc
@@ -33,7 +34,6 @@ public class PratoControllerImplTest {
 
     private MockMvc mockMvc;
 
-
     @BeforeEach
     public void setup() {
         mockMvc = MockMvcBuilders.webAppContextSetup(context)
@@ -41,9 +41,9 @@ public class PratoControllerImplTest {
                 .build();
     }
 
-
     @Test
     @WithMockUser
+    @Transactional
     void testRegisterPrato_whenValidRequest_thenReturnCreatedStatus() throws Exception {
 
         CriarPratoRequest request = CriarPratoRequest.builder()
@@ -54,9 +54,7 @@ public class PratoControllerImplTest {
                 .build();
         String requestBody = objectMapper.writeValueAsString(request);
 
-        mockMvc.perform(post("/prato")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(requestBody))
+        mockMvc.perform(post("/prato").contentType(MediaType.APPLICATION_JSON).content(requestBody))
                 .andExpect(status().isCreated());
     }
 
@@ -69,9 +67,7 @@ public class PratoControllerImplTest {
 
         String[] invalidFields = {"name", "description", "price", "categoria"};
 
-        var resultActions = mockMvc.perform(post(PRATO)
-                        .content(requestJson)
-                        .contentType(MediaType.APPLICATION_JSON))
+        var resultActions = mockMvc.perform(post(PRATO).content(requestJson).contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isBadRequest());
 
         for (String invalidParam : invalidFields) {
@@ -90,9 +86,7 @@ public class PratoControllerImplTest {
                 .build();
         String requestBody = objectMapper.writeValueAsString(request);
 
-        mockMvc.perform(post(PRATO)
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(requestBody))
+        mockMvc.perform(post(PRATO).contentType(MediaType.APPLICATION_JSON).content(requestBody))
                 .andExpect(status().isForbidden());
     }
 }

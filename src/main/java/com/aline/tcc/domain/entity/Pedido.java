@@ -2,24 +2,23 @@ package com.aline.tcc.domain.entity;
 
 import com.aline.tcc.domain.enums.Status;
 import jakarta.persistence.*;
+import java.time.LocalDate;
+import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.time.LocalDate;
-import java.util.List;
-
-@Entity(name = "order_table")
+@Entity(name = "pedido")
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
-public class Order {
+public class Pedido {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "order_id")
+    @Column(name = "pedido_id")
     private Long id;
 
     @Column(name = "data_pedido")
@@ -32,11 +31,10 @@ public class Order {
 
     private String observacoes;
 
-    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    @OneToMany(mappedBy = "pedido", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     private List<Prato> pratos;
 
     @ManyToOne
-    @JoinColumn(name = "user_id")
-    private User usuario;
-
+    @JoinColumn(name = "usuario_id")
+    private Usuario usuario;
 }

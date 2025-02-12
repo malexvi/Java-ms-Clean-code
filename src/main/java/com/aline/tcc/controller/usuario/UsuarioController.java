@@ -1,4 +1,6 @@
-package com.aline.tcc.controller.user;
+package com.aline.tcc.controller.usuario;
+
+import static com.aline.tcc.constants.PathConstants.USER;
 
 import com.aline.tcc.domain.dto.internal.UserRegistrationRequest;
 import jakarta.validation.Valid;
@@ -6,13 +8,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 
-import static com.aline.tcc.constants.PathConstants.USER;
-
 @RequestMapping(
         value = USER,
-        produces = {MediaType.APPLICATION_JSON_VALUE}
-)
-public interface UserController {
+        produces = {MediaType.APPLICATION_JSON_VALUE})
+public interface UsuarioController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)

@@ -10,5 +10,4 @@ public class TccApplication {
 
         SpringApplication.run(TccApplication.class, args);
     }
-
 }

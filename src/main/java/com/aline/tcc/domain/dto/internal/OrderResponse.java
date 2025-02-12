@@ -1,10 +1,9 @@
 package com.aline.tcc.domain.dto.internal;
 
+import java.util.Map;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
-
-import java.util.Map;
 
 @Builder
 @Data

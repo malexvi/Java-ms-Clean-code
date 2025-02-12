@@ -31,7 +31,6 @@ public class Prato {
     private Categoria categoria;
 
     @ManyToOne
-    @JoinColumn(name = "order_id")
-    private Order order;
-
+    @JoinColumn(name = "pedido_id")
+    private Pedido pedido;
 }

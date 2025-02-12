@@ -1,11 +1,11 @@
 package com.aline.tcc.exception;
+
+import static com.aline.tcc.exception.ErrorMessages.*;
+
 import com.aline.tcc.exception.exeptions.EntityAlreadyExistsException;
 import com.aline.tcc.exception.exeptions.ResourceNotFoundException;
 import com.aline.tcc.exception.util.MessageSourceAcessorLocal;
 import org.springframework.context.support.MessageSourceAccessor;
-
-import static com.aline.tcc.exception.ErrorMessages.*;
-
 
 public class ExceptionFactory {
 
@@ -19,11 +19,11 @@ public class ExceptionFactory {
         return new ResourceNotFoundException(title, detail);
     }
 
-    public static EntityAlreadyExistsException entityAlreadyExistsException(String identifier){
+    public static EntityAlreadyExistsException entityAlreadyExistsException(String identifier) {
         String title = messageSourceAccessor.getMessage(ERROR_RESOURCE_ALREADY_EXISTS_TITLE, new Object[] {identifier});
-        String detail = messageSourceAccessor.getMessage(ERROR_RESOURCE_ALREADY_EXISTS_DETAIL, new Object[] {identifier});
+        String detail =
+                messageSourceAccessor.getMessage(ERROR_RESOURCE_ALREADY_EXISTS_DETAIL, new Object[] {identifier});
 
         return new EntityAlreadyExistsException(title, detail);
     }
-
 }

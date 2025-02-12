@@ -1,13 +1,19 @@
 package com.aline.tcc.exception;
 
+import static com.aline.tcc.exception.ErrorMessages.VALIDATION_ERROR_DETAIL;
+import static com.aline.tcc.exception.ErrorMessages.VALIDATION_ERROR_TITLE;
 
 import com.aline.tcc.domain.dto.errors.ErrorResponse;
 import com.aline.tcc.domain.dto.errors.ValidationErrorResponse;
 import com.aline.tcc.exception.exeptions.EntityAlreadyExistsException;
 import com.aline.tcc.exception.exeptions.InternalServerException;
 import com.aline.tcc.exception.exeptions.ResourceNotFoundException;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.context.support.MessageSourceAccessor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.FieldError;
@@ -15,15 +21,6 @@ import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
-import org.springframework.context.support.MessageSourceAccessor;
-
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-import static com.aline.tcc.exception.ErrorMessages.VALIDATION_ERROR_DETAIL;
-import static com.aline.tcc.exception.ErrorMessages.VALIDATION_ERROR_TITLE;
-
 
 @ControllerAdvice
 @RequiredArgsConstructor
@@ -65,12 +62,13 @@ public class ApiExceptionHandler {
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<ValidationErrorResponse> handleMethodArgumentNotValidException(MethodArgumentNotValidException exception){
+    public ResponseEntity<ValidationErrorResponse> handleMethodArgumentNotValidException(
+            MethodArgumentNotValidException exception) {
 
         Map<String, String> validationErrors = new HashMap<>();
         List<ObjectError> validationErrorList = exception.getBindingResult().getAllErrors();
 
-        for(ObjectError error : validationErrorList){
+        for (ObjectError error : validationErrorList) {
             String fieldName = ((FieldError) error).getField();
             String validationMessage = error.getDefaultMessage();
             validationErrors.put(fieldName, validationMessage);

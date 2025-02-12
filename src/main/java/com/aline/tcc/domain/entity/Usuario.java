@@ -1,20 +1,19 @@
 package com.aline.tcc.domain.entity;
 
 import jakarta.persistence.*;
+import java.time.LocalDate;
+import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.time.LocalDate;
-import java.util.List;
-
-@Entity(name = "user_table")
+@Entity(name = "usuario")
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
-public class User {
+public class Usuario {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -29,8 +28,9 @@ public class User {
 
     private String telefone;
 
+    @Column(name = "data_cadastro")
     private LocalDate dataCadastro;
 
     @OneToMany(mappedBy = "usuario")
-    private List<Order> orders;
+    private List<Pedido> pedidos;
 }

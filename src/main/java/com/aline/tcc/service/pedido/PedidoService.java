@@ -1,12 +1,12 @@
-package com.aline.tcc.service.order;
+package com.aline.tcc.service.pedido;
 
 import com.aline.tcc.domain.dto.internal.OrderRegistrationRequest;
-import com.aline.tcc.domain.entity.Order;
+import com.aline.tcc.domain.entity.Pedido;
 
-public interface OrderService {
+public interface PedidoService {
     void cadastrar(OrderRegistrationRequest pedido);
 
-    Order findById(Long id);
+    Pedido findById(Long id);
 
     String teste();
 }

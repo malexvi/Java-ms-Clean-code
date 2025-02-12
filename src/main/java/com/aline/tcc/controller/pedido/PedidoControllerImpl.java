@@ -1,18 +1,17 @@
-package com.aline.tcc.controller.order;
+package com.aline.tcc.controller.pedido;
 
 import com.aline.tcc.domain.dto.internal.OrderResponse;
-import com.aline.tcc.service.order.OrderService;
+import com.aline.tcc.service.pedido.PedidoService;
+import java.util.List;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.List;
-
 @RestController
 @AllArgsConstructor
-//@PreAuthorize("hasRole('user')")
-public class OrderControllerImpl implements OrderController{
+// @PreAuthorize("hasRole('user')")
+public class PedidoControllerImpl implements PedidoController {
 
-    private final OrderService orderService;
+    private final PedidoService pedidoService;
 
     @Override
     public List<OrderResponse> getOrderById(Long id) {

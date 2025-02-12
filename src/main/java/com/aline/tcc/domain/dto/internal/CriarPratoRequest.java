@@ -35,5 +35,4 @@ public class CriarPratoRequest {
     @Enumerated(EnumType.STRING)
     @NotNull(message = "A categoria do prato é obrigatória.")
     private Categoria categoria;
-
 }

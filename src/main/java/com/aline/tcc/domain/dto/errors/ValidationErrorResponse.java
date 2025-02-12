@@ -1,11 +1,10 @@
 package com.aline.tcc.domain.dto.errors;
 
+import java.util.HashMap;
+import java.util.Map;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-
-import java.util.HashMap;
-import java.util.Map;
 
 @Getter
 @NoArgsConstructor

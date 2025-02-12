@@ -1,18 +1,18 @@
-package com.aline.tcc.service.order;
+package com.aline.tcc.service.pedido;
 
 import com.aline.tcc.domain.dto.internal.OrderRegistrationRequest;
-import com.aline.tcc.domain.entity.Order;
+import com.aline.tcc.domain.entity.Pedido;
 import com.aline.tcc.exception.ExceptionFactory;
-import com.aline.tcc.repository.order.OrderRepository;
+import com.aline.tcc.repository.pedido.PedidoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.GetMapping;
 
 @Service
 @RequiredArgsConstructor
-public class OrderServiceImpl implements OrderService {
+public class PedidoServiceImpl implements PedidoService {
 
-    private final OrderRepository orderRepository;
+    private final PedidoRepository pedidoRepository;
 
     @GetMapping("/teste")
     public String teste() {
@@ -21,12 +21,11 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     public void cadastrar(OrderRegistrationRequest pedido) {
-       // var found = findById(pe)
+        // var found = findById(pe)
     }
 
     @Override
-    public Order findById(Long id) {
-        return orderRepository.findById(id)
-                .orElseThrow(ExceptionFactory::resourceNotFoundException);
+    public Pedido findById(Long id) {
+        return pedidoRepository.findById(id).orElseThrow(ExceptionFactory::resourceNotFoundException);
     }
 }

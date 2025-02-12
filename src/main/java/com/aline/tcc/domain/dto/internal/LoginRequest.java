@@ -16,5 +16,4 @@ public class LoginRequest {
 
     @NotEmpty(message = "password cannot be empty")
     private String password;
-
 }

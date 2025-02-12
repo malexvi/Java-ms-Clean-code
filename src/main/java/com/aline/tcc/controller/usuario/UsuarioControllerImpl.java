@@ -1,18 +1,18 @@
-package com.aline.tcc.controller.user;
+package com.aline.tcc.controller.usuario;
 
 import com.aline.tcc.domain.dto.internal.UserRegistrationRequest;
-import com.aline.tcc.service.user.UserService;
+import com.aline.tcc.service.usuario.UsuarioService;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @AllArgsConstructor
-public class UserControllerImpl implements UserController{
+public class UsuarioControllerImpl implements UsuarioController {
 
-    private final UserService userService;
+    private final UsuarioService usuarioService;
 
     @Override
     public void registerUser(UserRegistrationRequest request) {
-        userService.registerUser(request);
+        usuarioService.registerUser(request);
     }
 }
