@@ -1,0 +1,13 @@
+package com.aline.tcc.constants;
+
+public class PathConstants {
+
+    private PathConstants() {
+    }
+
+    public static final String USER = "/user";
+    public static final String LOGIN = "/login";
+    public static final String ORDER = "/pedido";
+    public static final String PRATO = "/prato";
+
+}
