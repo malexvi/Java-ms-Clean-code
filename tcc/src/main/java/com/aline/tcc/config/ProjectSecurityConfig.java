@@ -17,7 +17,7 @@ import static com.aline.tcc.constants.PathConstants.*;
 @Component
 public class ProjectSecurityConfig {
 
-    private final String[] AUTHENTICATED_PATHS = {ORDER};
+    private final String[] AUTHENTICATED_PATHS = {ORDER, PRATO};
     private final String[] ALLOWED_PATHS = {LOGIN, USER};
 
     @Bean
@@ -29,7 +29,7 @@ public class ProjectSecurityConfig {
         http.cors(AbstractHttpConfigurer::disable);
 
         http.authorizeHttpRequests((request) -> request
-                .requestMatchers("/order/teste").authenticated()
+                .requestMatchers(AUTHENTICATED_PATHS).authenticated()
                 .requestMatchers(ALLOWED_PATHS).permitAll());
 
         http.formLogin(AbstractHttpConfigurer::disable);
@@ -48,7 +48,6 @@ public class ProjectSecurityConfig {
     @Bean
     public AuthenticationFilter authenticationFilter(@Lazy CustomAuthenticationManager authenticationManager) {
         AuthenticationFilter filter = new AuthenticationFilter(authenticationManager);
-        // Configuramos explicitamente o authenticationManager na superclasse
         filter.setAuthenticationManager(authenticationManager);
         return filter;
     }

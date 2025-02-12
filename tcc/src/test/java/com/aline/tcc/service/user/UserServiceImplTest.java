@@ -1,11 +1,10 @@
-package com.aline.tcc.service;
+package com.aline.tcc.service.user;
 
 import com.aline.tcc.domain.dto.internal.UserRegistrationRequest;
 import com.aline.tcc.domain.entity.User;
 import com.aline.tcc.exception.exeptions.EntityAlreadyExistsException;
 import com.aline.tcc.exception.exeptions.ResourceNotFoundException;
 import com.aline.tcc.repository.user.UserRepository;
-import com.aline.tcc.service.user.UserServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -57,9 +56,7 @@ class UserServiceImplTest {
     void registerUser_whenEmailAlreadyExists_shouldThrowEntityAlreadyExistsException() {
         when(userRepository.findByEmail(registrationRequest.getEmail())).thenReturn(Optional.of(user));
 
-        assertThrows(EntityAlreadyExistsException.class, () -> {
-            userService.registerUser(registrationRequest);
-        });
+        assertThrows(EntityAlreadyExistsException.class, () -> userService.registerUser(registrationRequest));
 
         verify(userRepository, times(1)).findByEmail(registrationRequest.getEmail());
         verify(passwordEncoder, never()).encode(anyString());
@@ -81,9 +78,7 @@ class UserServiceImplTest {
     void getUserByEmail_whenUserDoesNotExist_shouldThrowResourceNotFoundException() {
         when(userRepository.findByEmail(user.getEmail())).thenReturn(Optional.empty());
 
-        assertThrows(ResourceNotFoundException.class, () -> {
-            userService.getUserByEmail(user.getEmail());
-        });
+        assertThrows(ResourceNotFoundException.class, () -> userService.getUserByEmail(user.getEmail()));
 
         verify(userRepository, times(1)).findByEmail(user.getEmail());
     }

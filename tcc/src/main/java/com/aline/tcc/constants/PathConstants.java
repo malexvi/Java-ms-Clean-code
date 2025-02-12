@@ -7,6 +7,7 @@ public class PathConstants {
 
     public static final String USER = "/user";
     public static final String LOGIN = "/login";
-    public static final String ORDER = "/order";
+    public static final String ORDER = "/pedido";
+    public static final String PRATO = "/prato";
 
 }
