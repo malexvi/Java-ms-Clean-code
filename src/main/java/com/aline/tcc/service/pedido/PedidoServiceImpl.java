@@ -1,6 +1,6 @@
 package com.aline.tcc.service.pedido;
 
-import com.aline.tcc.domain.dto.internal.OrderRegistrationRequest;
+import com.aline.tcc.domain.dto.internal.PedidoRegistrationRequest;
 import com.aline.tcc.domain.entity.Pedido;
 import com.aline.tcc.exception.ExceptionFactory;
 import com.aline.tcc.repository.pedido.PedidoRepository;
@@ -20,7 +20,7 @@ public class PedidoServiceImpl implements PedidoService {
     }
 
     @Override
-    public void cadastrar(OrderRegistrationRequest pedido) {
+    public void cadastrar(PedidoRegistrationRequest pedido) {
         // var found = findById(pe)
     }
 

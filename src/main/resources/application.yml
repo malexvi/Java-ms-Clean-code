@@ -3,6 +3,7 @@ spring:
     active: dev
   application:
     name: ${SPRING_APP_NAME:AlineTcc}
+    version: ${SPRING_APP_VERSION:1.0.0}
   datasource:
     url: jdbc:postgresql://${DATABASE_HOST:localhost}:${DATABASE_PORT:5432}/${DATABASE_NAME:AlineTcc}
     username: ${DATABASE_USERNAME:postgres}
@@ -30,3 +31,12 @@ server:
   servlet:
     session:
       timeout: ${SESSION_TIMEOUT:20m}
+
+
+springdoc:
+  api-docs:
+    enabled: ${ENABLE_SWAGGER:true}
+  swagger-ui:
+    enabled: ${ENABLE_SWAGGER:true}
+    tagsSorter: alpha
+    operationsSorter: alpha

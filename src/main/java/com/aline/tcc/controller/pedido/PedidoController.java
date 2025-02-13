@@ -2,7 +2,7 @@ package com.aline.tcc.controller.pedido;
 
 import static com.aline.tcc.constants.PathConstants.ORDER;
 
-import com.aline.tcc.domain.dto.internal.OrderResponse;
+import com.aline.tcc.domain.dto.internal.PedidoResponse;
 import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -18,5 +18,5 @@ public interface PedidoController {
 
     @GetMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
-    List<OrderResponse> getOrderById(@PathVariable("id") Long id);
+    List<PedidoResponse> getOrderById(@PathVariable("id") Long id);
 }
