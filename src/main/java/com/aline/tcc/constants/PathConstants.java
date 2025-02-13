@@ -8,4 +8,5 @@ public class PathConstants {
     public static final String LOGIN = "/login";
     public static final String ORDER = "/pedido";
     public static final String PRATO = "/prato";
+    public static final String BATCH = PRATO + "/batch";
 }

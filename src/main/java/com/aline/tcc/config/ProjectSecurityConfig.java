@@ -17,7 +17,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class ProjectSecurityConfig {
 
-    private final String[] AUTHENTICATED_PATHS = {ORDER, PRATO};
+    private final String[] AUTHENTICATED_PATHS = {ORDER, PRATO, BATCH};
     private final String[] ALLOWED_PATHS = {LOGIN, USER};
 
     @Bean
