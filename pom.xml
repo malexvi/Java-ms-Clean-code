@@ -118,7 +118,7 @@
     <build>
         <plugins>
 
-            <plugin>
+<!--            <plugin>
                 <groupId>org.springdoc</groupId>
                 <artifactId>springdoc-openapi-maven-plugin</artifactId>
                 <version>1.4</version>
@@ -134,7 +134,7 @@
                     <apiDocsUrl>http://localhost:8080/api/v3/api-docs</apiDocsUrl>
                     <skip>false</skip>
                 </configuration>
-            </plugin>
+            </plugin>-->
 
             <plugin>
                 <groupId>com.diffplug.spotless</groupId>

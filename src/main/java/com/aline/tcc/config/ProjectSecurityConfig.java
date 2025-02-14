@@ -27,10 +27,12 @@ public class ProjectSecurityConfig {
         http.csrf(AbstractHttpConfigurer::disable);
         http.cors(AbstractHttpConfigurer::disable);
 
-        http.authorizeHttpRequests((request) -> request.requestMatchers(AUTHENTICATED_PATHS)
-                .authenticated()
+        http.authorizeHttpRequests((request) -> request.requestMatchers(AUTH_WHITELIST)
+                .permitAll()
                 .requestMatchers(ALLOWED_PATHS)
-                .permitAll());
+                .permitAll()
+                .requestMatchers(AUTHENTICATED_PATHS)
+                .authenticated());
 
         http.formLogin(AbstractHttpConfigurer::disable);
 
@@ -50,4 +52,8 @@ public class ProjectSecurityConfig {
         filter.setAuthenticationManager(authenticationManager);
         return filter;
     }
+
+    private static final String[] AUTH_WHITELIST = {
+        "/api/v1/auth/**", "/v3/api-docs/**", "/v3/api-docs.yaml", "/swagger-ui/**", "/swagger-ui.html"
+    };
 }
