@@ -10,6 +10,6 @@ import org.springframework.http.HttpStatus;
 public class EntityAlreadyExistsException extends CustomHttpException {
 
     public EntityAlreadyExistsException(String title, String detail) {
-        super(title, detail, HttpStatus.BAD_REQUEST);
+        super(title, detail, HttpStatus.CONFLICT);
     }
 }

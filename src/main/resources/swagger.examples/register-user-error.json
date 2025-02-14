@@ -1,9 +1,11 @@
 {
-	"type": "validation_error",
-	"title": "Validation error",
-	"detail": "Some fields are invalid",
-	"params": {
-		"document": "Field cannot be empty",
-		"birthdate": "User must be at least 18 years old"
+	"type": "error",
+	"title": "Erro de validação",
+	"detail": "Os dados fornecidos não são válidos. Verifique os campos e tente novamente.",
+	"errors": {
+		"price": "O preço deve ser maior que zero.",
+		"categoria": "A categoria do prato é obrigatória.",
+		"name": "O nome do prato deve ter entre 3 e 100 caracteres.",
+		"description": "A descrição deve ter entre 10 e 255 caracteres."
 	}
 }

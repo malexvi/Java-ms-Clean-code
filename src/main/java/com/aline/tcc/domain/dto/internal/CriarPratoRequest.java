@@ -37,7 +37,7 @@ public class CriarPratoRequest {
     @Schema(description = "Disponibilidade do prato", example = "true")
     private boolean disponivel = true;
 
-    @Schema(description = "Categoria do prato", example = "ENTRADA")
+    @Schema(description = "Categoria do prato", example = "SALGADO")
     @Enumerated(EnumType.STRING)
     @NotNull(message = "A categoria do prato é obrigatória.")
     private Categoria categoria;

@@ -40,3 +40,4 @@ springdoc:
     enabled: ${ENABLE_SWAGGER:true}
     tagsSorter: alpha
     operationsSorter: alpha
+  show-login-endpoint: true

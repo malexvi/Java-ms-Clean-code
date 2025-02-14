@@ -2,7 +2,7 @@ package com.aline.tcc.controller.prato;
 
 import static com.aline.tcc.config.doc.SwaggerRef.INTERNAL_SERVER_ERROR;
 import static com.aline.tcc.constants.PathConstants.PRATO;
-import static com.aline.tcc.constants.SwaggerConstants.BAD_REQUEST_REGISTER_USER_ERROR;
+import static com.aline.tcc.constants.SwaggerConstants.*;
 
 import com.aline.tcc.domain.dto.errors.ErrorResponse;
 import com.aline.tcc.domain.dto.errors.ValidationErrorResponse;
@@ -22,7 +22,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 
-@Tag(name = "Users")
+@Tag(name = "Prato")
 @RequestMapping(
         value = PRATO,
         produces = {MediaType.APPLICATION_JSON_VALUE})
@@ -51,7 +51,24 @@ public interface PratoController {
                                         examples =
                                                 @ExampleObject(
                                                         name = "internal_server_error",
-                                                        ref = INTERNAL_SERVER_ERROR)))
+                                                        ref = INTERNAL_SERVER_ERROR))),
+                @ApiResponse(
+                        responseCode = "403",
+                        description = "Forbidden - Insufficient permissions to perform this action",
+                        content =
+                                @Content(
+                                        schema = @Schema(implementation = ErrorResponse.class),
+                                        examples = @ExampleObject(name = "forbiden_error", ref = FORBIDEN_ERROR))),
+                @ApiResponse(
+                        responseCode = "409",
+                        description = "Conflict - There is already a resource with this data",
+                        content =
+                                @Content(
+                                        schema = @Schema(implementation = ErrorResponse.class),
+                                        examples =
+                                                @ExampleObject(
+                                                        name = "conflict_error",
+                                                        ref = CONFLICT_ENTITY_ALREADY_EXISTS_ERROR))),
             })
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
@@ -80,7 +97,24 @@ public interface PratoController {
                                         examples =
                                                 @ExampleObject(
                                                         name = "internal_server_error",
-                                                        ref = INTERNAL_SERVER_ERROR)))
+                                                        ref = INTERNAL_SERVER_ERROR))),
+                @ApiResponse(
+                        responseCode = "403",
+                        description = "Forbidden - Insufficient permissions to perform this action",
+                        content =
+                                @Content(
+                                        schema = @Schema(implementation = ErrorResponse.class),
+                                        examples = @ExampleObject(name = "forbiden_error", ref = FORBIDEN_ERROR))),
+                @ApiResponse(
+                        responseCode = "409",
+                        description = "Conflict - There is already a resource with this data",
+                        content =
+                                @Content(
+                                        schema = @Schema(implementation = ErrorResponse.class),
+                                        examples =
+                                                @ExampleObject(
+                                                        name = "conflict_error",
+                                                        ref = CONFLICT_ENTITY_ALREADY_EXISTS_ERROR))),
             })
     @PostMapping("/batch")
     @ResponseStatus(HttpStatus.CREATED)

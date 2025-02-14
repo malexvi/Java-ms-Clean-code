@@ -15,7 +15,7 @@ public class LoginRequest {
 
     @Schema(description = "Endereço de e-mail do usuário", example = "usuario@example.com")
     @NotEmpty(message = "email cannot be empty")
-    private String email;
+    private String username;
 
     @Schema(description = "Senha do usuário", example = "senha123")
     @NotEmpty(message = "password cannot be empty")

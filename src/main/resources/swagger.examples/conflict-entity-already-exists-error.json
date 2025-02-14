@@ -1,0 +1,5 @@
+{
+	"type": "error",
+	"title": "Recurso já existe",
+	"detail": "Já existe um recurso com o identificador Pratos já existentes: X."
+}
