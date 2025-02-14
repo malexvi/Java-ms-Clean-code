@@ -1,0 +1,43 @@
+spring:
+  profiles:
+    active: dev
+  application:
+    name: ${SPRING_APP_NAME:AlineTcc}
+    version: ${SPRING_APP_VERSION:1.0.0}
+  datasource:
+    url: jdbc:postgresql://${DATABASE_HOST:localhost}:${DATABASE_PORT:5432}/${DATABASE_NAME:AlineTcc}
+    username: ${DATABASE_USERNAME:postgres}
+    password: ${DATABASE_PASSWORD:postgres}
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    hibernate:
+      ddl-auto: update
+logging:
+  level:
+    org:
+      hibernate:
+        SQL: DEBUG
+        type:
+          descriptor:
+            sql:
+              BasicBinder: TRACE
+  pattern:
+    console: ${LOGPATTERN_CONSOLE:%green(%d{HH:mm:ss.SSS}) %blue(%-5level) %red([%thread]) %yellow(%-15.15logger{15}) - %msg%n}
+
+server:
+  servlet:
+    session:
+      timeout: ${SESSION_TIMEOUT:20m}
+
+
+springdoc:
+  api-docs:
+    enabled: ${ENABLE_SWAGGER:true}
+  swagger-ui:
+    enabled: ${ENABLE_SWAGGER:true}
+    tagsSorter: alpha
+    operationsSorter: alpha
+  show-login-endpoint: true

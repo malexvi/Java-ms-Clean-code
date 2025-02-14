@@ -1,0 +1,15 @@
+package com.aline.tcc.exception;
+
+public class ErrorMessages {
+
+    public ErrorMessages() {}
+
+    public static final String ERROR_RESOURCE_NOT_FOUND_TITLE = "error.not-found.title";
+    public static final String ERROR_RESOURCE_NOT_FOUND_DETAIL = "error.not-found.detail";
+
+    public static final String ERROR_RESOURCE_ALREADY_EXISTS_TITLE = "error.already-exists.title";
+    public static final String ERROR_RESOURCE_ALREADY_EXISTS_DETAIL = "error.already-exists.detail";
+
+    public static final String VALIDATION_ERROR_TITLE = "validation-error.title";
+    public static final String VALIDATION_ERROR_DETAIL = "validation-error.detail";
+}
