@@ -23,7 +23,7 @@ public class Prato {
 
     private String description;
 
-    private Double price;
+    private Double preco;
 
     private boolean disponivel;
 

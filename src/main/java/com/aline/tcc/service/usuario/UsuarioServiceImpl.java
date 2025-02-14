@@ -7,6 +7,7 @@ import com.aline.tcc.domain.entity.Usuario;
 import com.aline.tcc.exception.ExceptionFactory;
 import com.aline.tcc.repository.usuario.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -29,5 +30,15 @@ public class UsuarioServiceImpl implements UsuarioService {
 
     public Usuario getUserByEmail(String email) {
         return usuarioRepository.findByEmail(email).orElseThrow(ExceptionFactory::resourceNotFoundException);
+    }
+
+    public Usuario encontraUsuarioPelaAutenticacao() {
+        var authentication = SecurityContextHolder.getContext().getAuthentication();
+        var userId = Long.parseLong(authentication.getName());
+        return getUserById(userId);
+    }
+
+    public Usuario getUserById(long userId) {
+        return usuarioRepository.findById(userId).orElseThrow(ExceptionFactory::resourceNotFoundException);
     }
 }

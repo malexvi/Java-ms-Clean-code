@@ -4,10 +4,10 @@ import lombok.Getter;
 
 @Getter
 public enum Status {
-    PENDENTE("Pendente"),
-    EM_PREPARO("Em Preparo"),
-    CONCLUIDO("Concluído"),
-    CANCELADO("Cancelado");
+    PENDENTE("PENDENTE"),
+    EM_PREPARO("EM_PREPARO"),
+    CONCLUIDO("CONCLUIDO"),
+    CANCELADO("CANCELADO");
 
     private final String descricao;
 

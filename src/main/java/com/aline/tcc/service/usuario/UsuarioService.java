@@ -8,4 +8,6 @@ public interface UsuarioService {
     void registerUser(UserRegistrationRequest request);
 
     Usuario getUserByEmail(String email);
+
+    Usuario encontraUsuarioPelaAutenticacao();
 }
