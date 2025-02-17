@@ -1,6 +1,6 @@
 package com.aline.tcc.config.filter;
 
-import static com.aline.tcc.constants.SecurityConstants.*;
+import static com.aline.tcc.config.constants.SecurityConstants.*;
 
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;

@@ -1,6 +1,6 @@
 package com.aline.tcc.config;
 
-import static com.aline.tcc.constants.PathConstants.*;
+import static com.aline.tcc.config.constants.PathConstants.*;
 
 import com.aline.tcc.config.filter.AuthenticationFilter;
 import com.aline.tcc.config.filter.JWTAuthorizationFilter;
@@ -17,8 +17,8 @@ import org.springframework.stereotype.Component;
 @Component
 public class ProjectSecurityConfig {
 
-    private final String[] AUTHENTICATED_PATHS = {ORDER, PRATO, BATCH};
-    private final String[] ALLOWED_PATHS = {LOGIN, USER};
+    private final String[] AUTHENTICATED_PATHS = {MESA, PRATO, BATCH};
+    private final String[] ALLOWED_PATHS = {LOGIN, ATENDENTE};
 
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http, AuthenticationFilter authenticationFilter)

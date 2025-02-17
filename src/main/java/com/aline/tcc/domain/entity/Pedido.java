@@ -31,14 +31,22 @@ public class Pedido {
 
     private String observacoes;
 
-    @OneToMany(mappedBy = "pedido", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
-    private List<Prato> pratos;
-
     @ManyToOne
-    @JoinColumn(name = "usuario_id")
-    private Usuario usuario;
+    @JoinColumn(name = "atendente_id")
+    private Atendente atendente;
 
     @ManyToOne
     @JoinColumn(name = "mesa_id")
     private Mesa mesa;
+
+    @OneToMany(mappedBy = "pedido", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private List<ItemPedido> itens;
+
+    public void adicionarItem(ItemPedido item) {
+        itens.add(item);
+    }
+
+    public void calcularPrecoTotal() {
+        precoTotal = itens.stream().mapToDouble(ItemPedido::getPrecoTotal).sum();
+    }
 }

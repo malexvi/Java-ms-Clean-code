@@ -3,10 +3,10 @@ package com.aline.tcc.config;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.when;
 
+import com.aline.tcc.application.service.atendente.AtendenteService;
+import com.aline.tcc.config.exception.exeptions.ResourceNotFoundException;
 import com.aline.tcc.config.manager.CustomAuthenticationManager;
-import com.aline.tcc.domain.entity.Usuario;
-import com.aline.tcc.exception.exeptions.ResourceNotFoundException;
-import com.aline.tcc.service.usuario.UsuarioService;
+import com.aline.tcc.domain.entity.Atendente;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -21,7 +21,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 public class CustomAuthenticationManagerTest {
 
     @Mock
-    private UsuarioService usuarioService;
+    private AtendenteService atendenteService;
 
     @Mock
     private PasswordEncoder passwordEncoder;
@@ -32,32 +32,34 @@ public class CustomAuthenticationManagerTest {
     @Test
     void testAuthenticate_whenEmailAndPasswordAreCorrect_shouldReturnAuthentication() {
 
-        Usuario usuario = Usuario.builder().id(1L).email("email").senha("senha").build();
+        Atendente atendente =
+                Atendente.builder().id(1L).email("email").senha("senha").build();
 
         UsernamePasswordAuthenticationToken input =
-                new UsernamePasswordAuthenticationToken(usuario.getEmail(), usuario.getSenha());
+                new UsernamePasswordAuthenticationToken(atendente.getEmail(), atendente.getSenha());
 
-        UsernamePasswordAuthenticationToken output = new UsernamePasswordAuthenticationToken("1", usuario.getSenha());
+        UsernamePasswordAuthenticationToken output = new UsernamePasswordAuthenticationToken("1", atendente.getSenha());
 
-        when(usuarioService.getUserByEmail(usuario.getEmail())).thenReturn(usuario);
-        when(passwordEncoder.matches(usuario.getSenha(), usuario.getSenha())).thenReturn(true);
+        when(atendenteService.getUserByEmail(atendente.getEmail())).thenReturn(atendente);
+        when(passwordEncoder.matches(atendente.getSenha(), atendente.getSenha()))
+                .thenReturn(true);
 
         Authentication result = customAuthenticationManager.authenticate(input);
 
         assertNotNull(result);
-        assertEquals(result.getPrincipal(), usuario.getId());
-        assertEquals(result.getCredentials(), usuario.getSenha());
+        assertEquals(result.getPrincipal(), atendente.getId());
+        assertEquals(result.getCredentials(), atendente.getSenha());
     }
 
     @Test
     void testAuthenticate_whenPasswordIsIncorrect_shouldThrowBadCredentialsException() {
-        Usuario usuario =
-                Usuario.builder().id(1L).email("email").senha("senhaCorreta").build();
+        Atendente atendente =
+                Atendente.builder().id(1L).email("email").senha("senhaCorreta").build();
         UsernamePasswordAuthenticationToken input =
-                new UsernamePasswordAuthenticationToken(usuario.getEmail(), "senhaIncorreta");
+                new UsernamePasswordAuthenticationToken(atendente.getEmail(), "senhaIncorreta");
 
-        when(usuarioService.getUserByEmail(usuario.getEmail())).thenReturn(usuario);
-        when(passwordEncoder.matches("senhaIncorreta", usuario.getSenha())).thenReturn(false);
+        when(atendenteService.getUserByEmail(atendente.getEmail())).thenReturn(atendente);
+        when(passwordEncoder.matches("senhaIncorreta", atendente.getSenha())).thenReturn(false);
 
         assertThrows(BadCredentialsException.class, () -> {
             customAuthenticationManager.authenticate(input);
@@ -69,7 +71,7 @@ public class CustomAuthenticationManagerTest {
         String email = "emailInexistente";
         UsernamePasswordAuthenticationToken input = new UsernamePasswordAuthenticationToken(email, "senhaQualquer");
 
-        when(usuarioService.getUserByEmail(email))
+        when(atendenteService.getUserByEmail(email))
                 .thenThrow(new ResourceNotFoundException("User not found title", "User not found detail"));
 
         assertThrows(BadCredentialsException.class, () -> {

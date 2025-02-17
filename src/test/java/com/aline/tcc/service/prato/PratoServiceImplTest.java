@@ -2,14 +2,14 @@ package com.aline.tcc.service.prato;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.argThat;
 import static org.mockito.Mockito.*;
 
-import com.aline.tcc.domain.dto.internal.CriarPratoRequest;
+import com.aline.tcc.application.dto.internal.CriarPratoRequest;
+import com.aline.tcc.application.service.prato.PratoServiceImpl;
+import com.aline.tcc.application.util.Utils;
+import com.aline.tcc.config.exception.exeptions.EntityAlreadyExistsException;
 import com.aline.tcc.domain.entity.Prato;
-import com.aline.tcc.exception.exeptions.EntityAlreadyExistsException;
-import com.aline.tcc.repository.prato.PratoRepository;
-import com.aline.tcc.util.Utils;
+import com.aline.tcc.domain.repository.PratoRepository;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -21,40 +21,52 @@ import org.mockito.junit.jupiter.MockitoExtension;
 public class PratoServiceImplTest {
 
     @Mock
+    /*Cria um mock (uma versão falsa) de um objeto, que pode ser usado
+    para simular o comportamento de dependencias
+
+    Ou seja, quando a classe PratoServiceImpl chamar métodos desse
+    repositório durante os testes, ela usará um mock em vez de uma
+    instãncia real. Assim, podemos definir respostas específicas
+    para simular diferentes cenários, sem acessar o banco de dados real
+    */
     private PratoRepository pratoRepository;
 
     @InjectMocks
+    /*Cria uma instância real da classe que queremos testar e injeta os
+     * mocks automaticamente nos seus atributos. Isso faz com que o Mockito
+     * crie uma instância de PratoServiceImpl e injete os mocks nos atributos
+     * pratoRepository e pratoHelper*/
     private PratoServiceImpl pratoService;
 
     @Test
-    void testSavePrato_whenPratoExistsByName_thenThrowEntityAlreadyExistsException() throws Exception {
+    void testSalvarPrato_whenPratoExistsByName_thenThrowEntityAlreadyExistsException() {
         String name = "Carne Assada";
         String nomeNormalizado = Utils.normalizar(name);
-
         Prato prato = Prato.builder().name(nomeNormalizado).build();
 
-        when(pratoRepository.findByName(nomeNormalizado)).thenReturn(Optional.of(prato));
+        when(pratoRepository.encontrarPorNome(nomeNormalizado)).thenReturn(Optional.of(prato));
 
         assertThrows(
                 EntityAlreadyExistsException.class,
-                () -> pratoService.save(CriarPratoRequest.builder().name(name).build()));
+                () -> pratoService.salvar(CriarPratoRequest.builder().name(name).build()));
 
-        verify(pratoRepository, never()).save(any(Prato.class));
+        verify(pratoRepository, never()).salvar(any(Prato.class));
     }
 
     @Test
-    void testSavePrato_whenPratoDoesNotExistByName_thenSavePrato() throws Exception {
+    void testSalvarPrato_whenPratoDoesNotExistByName_thenSalvarPrato() {
         String name = "Carne Assada";
         String nomeNormalizado = Utils.normalizar(name);
 
-        when(pratoRepository.findByName(nomeNormalizado)).thenReturn(Optional.empty());
+        when(pratoRepository.encontrarPorNome(nomeNormalizado)).thenReturn(Optional.empty());
 
         Prato prato = Prato.builder().name(nomeNormalizado).build();
 
-        when(pratoRepository.save(any(Prato.class))).thenReturn(prato);
+        doNothing().when(pratoRepository).salvar(any(Prato.class));
 
-        pratoService.save(CriarPratoRequest.builder().name(name).build());
+        pratoService.salvar(CriarPratoRequest.builder().name(name).build());
 
-        verify(pratoRepository).save(argThat(savedPrato -> savedPrato.getName().equals(nomeNormalizado)));
+        verify(pratoRepository)
+                .salvar(argThat(savedPrato -> savedPrato.getName().equals(nomeNormalizado)));
     }
 }

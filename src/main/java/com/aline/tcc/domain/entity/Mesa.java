@@ -20,15 +20,9 @@ public class Mesa {
     @Column(name = "mesa_id")
     private Long id;
 
-    // Por exemplo, um identificador ou número da mesa
     @Column(nullable = false, unique = true)
     private String identificador;
 
-    // Relacionamento: Uma mesa tem muitos usuários
-    @OneToMany(mappedBy = "mesa", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Usuario> usuarios;
-
-    // Relacionamento: Uma mesa tem muitos pedidos
     @OneToMany(mappedBy = "mesa", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Pedido> pedidos;
 }

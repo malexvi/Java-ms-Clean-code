@@ -1,0 +1,29 @@
+package com.aline.tcc.infrastructure.repository.prato;
+
+import com.aline.tcc.domain.entity.Prato;
+import com.aline.tcc.domain.repository.PratoRepository;
+import java.util.Optional;
+import lombok.AllArgsConstructor;
+import org.springframework.stereotype.Repository;
+
+@Repository
+@AllArgsConstructor
+public class PratoRepositoryImpl implements PratoRepository {
+
+    private final JpaPratoRepository jpaPratoRepository;
+
+    @Override
+    public Optional<Prato> encontrarPorNome(String nome) {
+        return jpaPratoRepository.findByName(nome);
+    }
+
+    @Override
+    public void salvar(Prato prato) {
+        jpaPratoRepository.save(prato);
+    }
+
+    @Override
+    public void salvarTodos(Iterable<Prato> pratos) {
+        jpaPratoRepository.saveAll(pratos);
+    }
+}
