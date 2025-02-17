@@ -7,9 +7,9 @@ import com.aline.tcc.domain.entity.Atendente;
 import com.aline.tcc.domain.entity.Mesa;
 import com.aline.tcc.domain.entity.Pedido;
 import com.aline.tcc.domain.enums.Status;
+import com.aline.tcc.domain.repository.MesaRepository;
+import com.aline.tcc.domain.repository.PedidoRepository;
 import com.aline.tcc.infrastructure.mapper.mesa.MesaMapper;
-import com.aline.tcc.infrastructure.repository.MesaRepository;
-import com.aline.tcc.infrastructure.repository.PedidoRepository;
 import jakarta.transaction.Transactional;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
@@ -21,7 +21,7 @@ public class MesaServiceImpl implements MesaService {
 
     private final MesaRepository mesaRepository;
     private final AtendenteService atendenteService;
-    private final PedidoRepository pedidoRepository; // Utilizar o service depois... Inj Depend
+    private final PedidoRepository pedidoRepository;
 
     @Override
     @Transactional
@@ -31,11 +31,11 @@ public class MesaServiceImpl implements MesaService {
 
         List<Status> statusExcluidos = List.of(Status.CANCELADO, Status.CONCLUIDO);
         List<Pedido> pedidosExistentes =
-                pedidoRepository.findByMesa_IdentificadorAndStatusNotIn(request.getIdentificador(), statusExcluidos);
+                pedidoRepository.encontraPorIdentificadorMesaEStatusNotIn(request.getIdentificador(), statusExcluidos);
 
         if (pedidosExistentes.isEmpty()) {
             Mesa mesa = MesaMapper.toMesa(request, atendente);
-            mesaRepository.save(mesa);
+            mesaRepository.salvar(mesa);
         } else {
             throw ExceptionFactory.entityAlreadyExistsException("TODO: Já existe pedido paraa mesa");
         }

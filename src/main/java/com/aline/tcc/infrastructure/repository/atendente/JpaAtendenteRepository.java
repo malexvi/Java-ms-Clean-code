@@ -6,12 +6,12 @@ import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
 
 /*Lembrando que, como JpaUsuarioRepository herda de CrudRepository, o Spring AUTOMATICAMENTE
- * cria a implementação concreta da interface em tempo de execução
+ * Cria a implementação concreta da ‘interface’ em tempo de execução
  *
- * O @Repository aqui é OPCIONAL porque o Spring Data JPA já reconhece essa interface como
+ * O @Repository aqui é OPCIONAL porque o Spring Data JPA já reconhece essa 'interface' como
  * repositorio*/
 @Repository
-public interface JpaUsuarioRepository extends CrudRepository<Atendente, Long> {
+public interface JpaAtendenteRepository extends CrudRepository<Atendente, Long> {
 
     Optional<Atendente> findByEmail(String email);
 }

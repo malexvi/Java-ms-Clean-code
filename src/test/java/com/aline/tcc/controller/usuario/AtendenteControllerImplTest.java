@@ -1,6 +1,6 @@
 package com.aline.tcc.controller.usuario;
 
-import com.aline.tcc.infrastructure.repository.atendente.JpaUsuarioRepository;
+import com.aline.tcc.infrastructure.repository.atendente.JpaAtendenteRepository;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,7 +23,7 @@ public class AtendenteControllerImplTest {
     private ObjectMapper objectMapper;
 
     @MockitoBean
-    private JpaUsuarioRepository jpaUsuarioRepository;
+    private JpaAtendenteRepository jpaAtendenteRepository;
 
     private MockMvc mockMvc;
 

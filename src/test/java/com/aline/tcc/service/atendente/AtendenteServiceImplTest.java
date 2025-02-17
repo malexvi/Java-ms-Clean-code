@@ -1,4 +1,4 @@
-package com.aline.tcc.service.usuario;
+package com.aline.tcc.service.atendente;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -8,7 +8,7 @@ import com.aline.tcc.application.service.atendente.AtendenteServiceImpl;
 import com.aline.tcc.config.exception.exeptions.EntityAlreadyExistsException;
 import com.aline.tcc.config.exception.exeptions.ResourceNotFoundException;
 import com.aline.tcc.domain.entity.Atendente;
-import com.aline.tcc.infrastructure.repository.atendente.JpaUsuarioRepository;
+import com.aline.tcc.domain.repository.AtendenteRepository;
 import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -22,7 +22,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 class AtendenteServiceImplTest {
 
     @Mock
-    private JpaUsuarioRepository jpaUsuarioRepository;
+    private AtendenteRepository atendenteRepository;
 
     @Mock
     private PasswordEncoder passwordEncoder;
@@ -48,45 +48,47 @@ class AtendenteServiceImplTest {
 
     @Test
     void salvarAtendente() {
-        when(jpaUsuarioRepository.findByEmail(registrationRequest.getEmail())).thenReturn(Optional.empty());
+        when(atendenteRepository.encontraPorEmail(registrationRequest.getEmail()))
+                .thenReturn(Optional.empty());
         when(passwordEncoder.encode(registrationRequest.getPassword())).thenReturn("encodedPassword");
-        when(jpaUsuarioRepository.save(any(Atendente.class))).thenReturn(atendente);
+        doNothing().when(atendenteRepository).salvar(any(Atendente.class));
 
         userService.salvarAtendente(registrationRequest);
 
-        verify(jpaUsuarioRepository, times(1)).findByEmail(registrationRequest.getEmail());
+        verify(atendenteRepository, times(1)).encontraPorEmail(registrationRequest.getEmail());
         verify(passwordEncoder, times(1)).encode(anyString());
-        verify(jpaUsuarioRepository, times(1)).save(any(Atendente.class));
+        verify(atendenteRepository, times(1)).salvar(any(Atendente.class));
     }
 
     @Test
     void salvarAtendente_whenEmailAlreadyExists_shouldThrowEntityAlreadyExistsException() {
-        when(jpaUsuarioRepository.findByEmail(registrationRequest.getEmail())).thenReturn(Optional.of(atendente));
+        when(atendenteRepository.encontraPorEmail(registrationRequest.getEmail()))
+                .thenReturn(Optional.of(atendente));
 
         assertThrows(EntityAlreadyExistsException.class, () -> userService.salvarAtendente(registrationRequest));
 
-        verify(jpaUsuarioRepository, times(1)).findByEmail(registrationRequest.getEmail());
+        verify(atendenteRepository, times(1)).encontraPorEmail(registrationRequest.getEmail());
         verify(passwordEncoder, never()).encode(anyString());
-        verify(jpaUsuarioRepository, never()).save(any(Atendente.class));
+        verify(atendenteRepository, never()).salvar(any(Atendente.class));
     }
 
     @Test
     void getUserByEmail_whenUserExists_shouldReturnUser() {
-        when(jpaUsuarioRepository.findByEmail(atendente.getEmail())).thenReturn(Optional.of(atendente));
+        when(atendenteRepository.encontraPorEmail(atendente.getEmail())).thenReturn(Optional.of(atendente));
 
         Atendente foundAtendente = userService.getUserByEmail(atendente.getEmail());
 
         assertNotNull(foundAtendente);
         assertEquals(atendente.getEmail(), foundAtendente.getEmail());
-        verify(jpaUsuarioRepository, times(1)).findByEmail(atendente.getEmail());
+        verify(atendenteRepository, times(1)).encontraPorEmail(atendente.getEmail());
     }
 
     @Test
     void getUserByEmail_whenUserDoesNotExist_shouldThrowResourceNotFoundException() {
-        when(jpaUsuarioRepository.findByEmail(atendente.getEmail())).thenReturn(Optional.empty());
+        when(atendenteRepository.encontraPorEmail(atendente.getEmail())).thenReturn(Optional.empty());
 
         assertThrows(ResourceNotFoundException.class, () -> userService.getUserByEmail(atendente.getEmail()));
 
-        verify(jpaUsuarioRepository, times(1)).findByEmail(atendente.getEmail());
+        verify(atendenteRepository, times(1)).encontraPorEmail(atendente.getEmail());
     }
 }

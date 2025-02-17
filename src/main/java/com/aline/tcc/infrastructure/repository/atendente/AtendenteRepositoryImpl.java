@@ -12,20 +12,20 @@ import org.springframework.stereotype.Repository;
 @RequiredArgsConstructor
 public class AtendenteRepositoryImpl implements AtendenteRepository {
 
-    private final JpaUsuarioRepository jpaUsuarioRepository;
+    private final JpaAtendenteRepository jpaAtendenteRepository;
 
     @Override
     public Optional<Atendente> encontraPorEmail(String email) {
-        return jpaUsuarioRepository.findByEmail(email);
+        return jpaAtendenteRepository.findByEmail(email);
     }
 
     @Override
     public void salvar(Atendente atendente) {
-        jpaUsuarioRepository.save(atendente);
+        jpaAtendenteRepository.save(atendente);
     }
 
     @Override
     public Optional<Atendente> encontrarPorId(Long id) {
-        return jpaUsuarioRepository.findById(id);
+        return jpaAtendenteRepository.findById(id);
     }
 }
