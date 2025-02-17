@@ -24,8 +24,5 @@ public class Mesa {
     private String identificador;
 
     @OneToMany(mappedBy = "mesa", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Usuario> usuarios;
-
-    @OneToMany(mappedBy = "mesa", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Pedido> pedidos;
 }

@@ -1,0 +1,11 @@
+package com.aline.tcc.application.service.prato;
+
+import com.aline.tcc.application.dto.internal.CriarPratoRequest;
+import java.util.List;
+
+public interface PratoService {
+
+    void salvar(CriarPratoRequest request);
+
+    void salvarTodos(List<CriarPratoRequest> requests);
+}

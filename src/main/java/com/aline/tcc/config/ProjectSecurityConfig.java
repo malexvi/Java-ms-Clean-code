@@ -1,7 +1,5 @@
 package com.aline.tcc.config;
 
-import static com.aline.tcc.constants.PathConstants.*;
-
 import com.aline.tcc.config.filter.AuthenticationFilter;
 import com.aline.tcc.config.filter.JWTAuthorizationFilter;
 import com.aline.tcc.config.manager.CustomAuthenticationManager;
@@ -14,11 +12,13 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.stereotype.Component;
 
+import static com.aline.tcc.config.constants.PathConstants.*;
+
 @Component
 public class ProjectSecurityConfig {
 
-    private final String[] AUTHENTICATED_PATHS = {PEDIDO, PRATO, BATCH};
-    private final String[] ALLOWED_PATHS = {LOGIN, USER};
+    private final String[] AUTHENTICATED_PATHS = {PEDIDO , PRATO, BATCH};
+    private final String[] ALLOWED_PATHS = {LOGIN, ATENDENTE};
 
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http, AuthenticationFilter authenticationFilter)

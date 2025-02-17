@@ -1,12 +1,12 @@
 package com.aline.tcc.controller.prato;
 
-import static com.aline.tcc.constants.PathConstants.PRATO;
+import static com.aline.tcc.config.constants.PathConstants.PRATO;
 import static org.hamcrest.Matchers.hasKey;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import com.aline.tcc.domain.dto.internal.CriarPratoRequest;
+import com.aline.tcc.application.dto.internal.CriarPratoRequest;
 import com.aline.tcc.domain.enums.Categoria;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.transaction.Transactional;

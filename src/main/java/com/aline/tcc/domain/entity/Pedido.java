@@ -35,8 +35,8 @@ public class Pedido {
     private List<Prato> pratos;
 
     @ManyToOne
-    @JoinColumn(name = "usuario_id")
-    private Usuario usuario;
+    @JoinColumn(name = "atendente_id")
+    private Atendente atendente;
 
     @ManyToOne
     @JoinColumn(name = "mesa_id")

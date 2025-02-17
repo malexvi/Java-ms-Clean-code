@@ -1,6 +1,6 @@
 package com.aline.tcc.config.filter;
 
-import com.aline.tcc.exception.exeptions.ResourceNotFoundException;
+import com.aline.tcc.config.exception.exeptions.ResourceNotFoundException;
 import io.micrometer.common.lang.NonNull;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
