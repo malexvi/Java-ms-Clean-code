@@ -3,6 +3,7 @@ package com.aline.tcc.infrastructure.mapper.prato;
 import static com.aline.tcc.application.util.Utils.normalizar;
 
 import com.aline.tcc.application.dto.internal.CriarPratoRequest;
+import com.aline.tcc.domain.entity.ItemPedido;
 import com.aline.tcc.domain.entity.Pedido;
 import com.aline.tcc.domain.entity.Prato;
 
@@ -18,14 +19,15 @@ public class PratoMapper {
                 .build();
     }
 
-    public static Prato toPratoMesa(CriarPratoRequest pratoRequest, Pedido pedido) {
-        return Prato.builder()
+    public static ItemPedido toItemPedidoMesa(CriarPratoRequest pratoRequest, Pedido pedido) {
+
+        Prato prato = Prato.builder()
                 .name(pratoRequest.getName())
                 .description(pratoRequest.getDescription())
                 .preco(pratoRequest.getPrice())
                 .disponivel(pratoRequest.isDisponivel())
                 .categoria(pratoRequest.getCategoria())
-                .pedido(pedido)
                 .build();
+        return new ItemPedido(prato, 1, pedido);
     }
 }

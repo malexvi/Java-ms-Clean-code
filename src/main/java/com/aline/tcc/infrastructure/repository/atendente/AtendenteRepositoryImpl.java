@@ -2,10 +2,9 @@ package com.aline.tcc.infrastructure.repository.atendente;
 
 import com.aline.tcc.domain.entity.Atendente;
 import com.aline.tcc.domain.repository.AtendenteRepository;
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
-
-import java.util.Optional;
 
 /* Aqui precisamos do @Repository, porque o Spring precisa registrar essa classe como um
  * componente gerenciado*/

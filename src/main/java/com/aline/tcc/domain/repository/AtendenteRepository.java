@@ -1,7 +1,6 @@
 package com.aline.tcc.domain.repository;
 
 import com.aline.tcc.domain.entity.Atendente;
-
 import java.util.Optional;
 
 public interface AtendenteRepository {

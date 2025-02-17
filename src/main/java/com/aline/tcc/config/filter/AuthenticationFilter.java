@@ -1,5 +1,7 @@
 package com.aline.tcc.config.filter;
 
+import static com.aline.tcc.config.constants.SecurityConstants.*;
+
 import com.aline.tcc.application.dto.internal.LoginRequest;
 import com.aline.tcc.config.manager.CustomAuthenticationManager;
 import com.auth0.jwt.JWT;
@@ -17,8 +19,6 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
-
-import static com.aline.tcc.config.constants.SecurityConstants.*;
 
 @AllArgsConstructor
 public class AuthenticationFilter extends UsernamePasswordAuthenticationFilter {

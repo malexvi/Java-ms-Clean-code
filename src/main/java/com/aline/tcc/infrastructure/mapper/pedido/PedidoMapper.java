@@ -1,12 +1,12 @@
 package com.aline.tcc.infrastructure.mapper.pedido;
 
-import static com.aline.tcc.infrastructure.mapper.prato.PratoMapper.toPratoMesa;
+import static com.aline.tcc.infrastructure.mapper.prato.PratoMapper.toItemPedidoMesa;
 
 import com.aline.tcc.application.dto.internal.PedidoRegistrationRequest;
 import com.aline.tcc.domain.entity.Atendente;
+import com.aline.tcc.domain.entity.ItemPedido;
 import com.aline.tcc.domain.entity.Mesa;
 import com.aline.tcc.domain.entity.Pedido;
-import com.aline.tcc.domain.entity.Prato;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -20,11 +20,12 @@ public class PedidoMapper {
                 .atendente(atendente)
                 .build();
 
-        List<Prato> pratos = pedidoRequest.getPratos().stream()
-                .map(pratoRequest -> toPratoMesa(pratoRequest, pedido))
+        List<ItemPedido> itens = pedidoRequest.getPratos().stream()
+                .map(pratoRequest -> toItemPedidoMesa(pratoRequest, pedido))
                 .collect(Collectors.toList());
 
-        pedido.setPratos(pratos);
+        pedido.setItens(itens);
+
         return pedido;
     }
 }

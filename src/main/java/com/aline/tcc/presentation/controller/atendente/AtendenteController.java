@@ -1,5 +1,10 @@
 package com.aline.tcc.presentation.controller.atendente;
 
+import static com.aline.tcc.config.constants.PathConstants.ATENDENTE;
+import static com.aline.tcc.config.constants.SwaggerConstants.BAD_REQUEST_REGISTER_USER_ERROR;
+import static com.aline.tcc.config.constants.SwaggerConstants.CONFLICT_ENTITY_ALREADY_EXISTS_ERROR;
+import static com.aline.tcc.config.doc.SwaggerRef.INTERNAL_SERVER_ERROR;
+
 import com.aline.tcc.application.dto.errors.ErrorResponse;
 import com.aline.tcc.application.dto.errors.ValidationErrorResponse;
 import com.aline.tcc.application.dto.internal.AtendenteRegistrationRequest;
@@ -17,11 +22,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 
-import static com.aline.tcc.config.constants.PathConstants.ATENDENTE;
-import static com.aline.tcc.config.constants.SwaggerConstants.BAD_REQUEST_REGISTER_USER_ERROR;
-import static com.aline.tcc.config.constants.SwaggerConstants.CONFLICT_ENTITY_ALREADY_EXISTS_ERROR;
-import static com.aline.tcc.config.doc.SwaggerRef.INTERNAL_SERVER_ERROR;
-
 @Tag(name = "Atendente")
 @RequestMapping(
         value = ATENDENTE,
@@ -32,36 +32,36 @@ public interface AtendenteController {
             summary = "Cria um novo atendente",
             description = "Registra um novo atendente",
             responses = {
-                    @ApiResponse(
-                            description = "Validation error",
-                            responseCode = "400",
-                            content =
-                            @Content(
-                                    schema = @Schema(implementation = ValidationErrorResponse.class),
-                                    examples =
-                                    @ExampleObject(
-                                            name = "invalid_arguments",
-                                            ref = BAD_REQUEST_REGISTER_USER_ERROR))),
-                    @ApiResponse(
-                            description = "Internal server error",
-                            responseCode = "500",
-                            content =
-                            @Content(
-                                    schema = @Schema(implementation = ErrorResponse.class),
-                                    examples =
-                                    @ExampleObject(
-                                            name = "internal_server_error",
-                                            ref = INTERNAL_SERVER_ERROR))),
-                    @ApiResponse(
-                            responseCode = "409",
-                            description = "Conflict - There is already a resource with this data",
-                            content =
-                            @Content(
-                                    schema = @Schema(implementation = ErrorResponse.class),
-                                    examples =
-                                    @ExampleObject(
-                                            name = "conflict_error",
-                                            ref = CONFLICT_ENTITY_ALREADY_EXISTS_ERROR))),
+                @ApiResponse(
+                        description = "Validation error",
+                        responseCode = "400",
+                        content =
+                                @Content(
+                                        schema = @Schema(implementation = ValidationErrorResponse.class),
+                                        examples =
+                                                @ExampleObject(
+                                                        name = "invalid_arguments",
+                                                        ref = BAD_REQUEST_REGISTER_USER_ERROR))),
+                @ApiResponse(
+                        description = "Internal server error",
+                        responseCode = "500",
+                        content =
+                                @Content(
+                                        schema = @Schema(implementation = ErrorResponse.class),
+                                        examples =
+                                                @ExampleObject(
+                                                        name = "internal_server_error",
+                                                        ref = INTERNAL_SERVER_ERROR))),
+                @ApiResponse(
+                        responseCode = "409",
+                        description = "Conflict - There is already a resource with this data",
+                        content =
+                                @Content(
+                                        schema = @Schema(implementation = ErrorResponse.class),
+                                        examples =
+                                                @ExampleObject(
+                                                        name = "conflict_error",
+                                                        ref = CONFLICT_ENTITY_ALREADY_EXISTS_ERROR))),
             })
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)

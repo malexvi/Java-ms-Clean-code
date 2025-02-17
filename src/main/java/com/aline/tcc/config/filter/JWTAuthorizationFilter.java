@@ -1,5 +1,7 @@
 package com.aline.tcc.config.filter;
 
+import static com.aline.tcc.config.constants.SecurityConstants.*;
+
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
 import com.auth0.jwt.exceptions.JWTVerificationException;
@@ -12,8 +14,6 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.filter.OncePerRequestFilter;
-
-import static com.aline.tcc.config.constants.SecurityConstants.*;
 
 public class JWTAuthorizationFilter extends OncePerRequestFilter {
 
@@ -28,7 +28,7 @@ public class JWTAuthorizationFilter extends OncePerRequestFilter {
             return;
         }
 
-        String token = header.replace(TOKEN_PREFIX_BEARER , "").trim();
+        String token = header.replace(TOKEN_PREFIX_BEARER, "").trim();
 
         try {
             String user =

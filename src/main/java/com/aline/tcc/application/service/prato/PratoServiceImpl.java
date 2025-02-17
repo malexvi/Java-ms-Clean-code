@@ -7,7 +7,6 @@ import com.aline.tcc.application.dto.internal.CriarPratoRequest;
 import com.aline.tcc.config.exception.ExceptionFactory;
 import com.aline.tcc.domain.entity.Prato;
 import com.aline.tcc.domain.repository.PratoRepository;
-import com.aline.tcc.infrastructure.repository.prato.JpaPratoRepository;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

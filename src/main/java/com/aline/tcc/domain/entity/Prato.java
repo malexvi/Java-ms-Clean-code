@@ -2,6 +2,7 @@ package com.aline.tcc.domain.entity;
 
 import com.aline.tcc.domain.enums.Categoria;
 import jakarta.persistence.*;
+import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -30,7 +31,7 @@ public class Prato {
     @Enumerated(EnumType.STRING)
     private Categoria categoria;
 
-    @ManyToOne
-    @JoinColumn(name = "pedido_id")
-    private Pedido pedido;
+    // Relacionamento com item de pedido
+    @OneToMany(mappedBy = "prato", fetch = FetchType.LAZY)
+    private List<ItemPedido> itensPedido;
 }

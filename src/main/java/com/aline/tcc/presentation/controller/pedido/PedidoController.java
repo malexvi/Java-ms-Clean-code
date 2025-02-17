@@ -1,6 +1,6 @@
 package com.aline.tcc.presentation.controller.pedido;
 
-import static com.aline.tcc.config.constants.PathConstants.PEDIDO;
+import static com.aline.tcc.config.constants.PathConstants.MESA;
 import static com.aline.tcc.config.constants.SwaggerConstants.*;
 import static com.aline.tcc.config.doc.SwaggerRef.INTERNAL_SERVER_ERROR;
 
@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.*;
 
 @Tag(name = "Pedidos")
 @RequestMapping(
-        value = PEDIDO,
+        value = MESA,
         produces = {MediaType.APPLICATION_JSON_VALUE})
 public interface PedidoController {
 

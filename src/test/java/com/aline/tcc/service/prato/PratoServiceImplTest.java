@@ -56,6 +56,7 @@ public class PratoServiceImplTest {
 
         pratoService.salvar(CriarPratoRequest.builder().name(name).build());
 
-        verify(jpaPratoRepository).save(argThat(savedPrato -> savedPrato.getName().equals(nomeNormalizado)));
+        verify(jpaPratoRepository)
+                .save(argThat(savedPrato -> savedPrato.getName().equals(nomeNormalizado)));
     }
 }
