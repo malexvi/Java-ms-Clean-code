@@ -1,4 +1,4 @@
-package com.aline.tcc.controller.pedido;
+package com.aline.tcc.infrastructure.pedido;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;

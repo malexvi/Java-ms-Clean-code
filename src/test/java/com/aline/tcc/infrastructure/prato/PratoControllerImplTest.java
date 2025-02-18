@@ -1,4 +1,4 @@
-package com.aline.tcc.controller.prato;
+package com.aline.tcc.infrastructure.prato;
 
 import static com.aline.tcc.config.constants.PathConstants.PRATO;
 import static org.hamcrest.Matchers.hasKey;

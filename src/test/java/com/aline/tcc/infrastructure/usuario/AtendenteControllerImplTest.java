@@ -1,4 +1,4 @@
-package com.aline.tcc.controller.usuario;
+package com.aline.tcc.infrastructure.usuario;
 
 import com.aline.tcc.infrastructure.repository.atendente.JpaAtendenteRepository;
 import com.fasterxml.jackson.databind.ObjectMapper;

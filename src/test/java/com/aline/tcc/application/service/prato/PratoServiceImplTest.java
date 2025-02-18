@@ -1,11 +1,10 @@
-package com.aline.tcc.service.prato;
+package com.aline.tcc.application.service.prato;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 import com.aline.tcc.application.dto.internal.CriarPratoRequest;
-import com.aline.tcc.application.service.prato.PratoServiceImpl;
 import com.aline.tcc.application.util.Utils;
 import com.aline.tcc.config.exception.exeptions.EntityAlreadyExistsException;
 import com.aline.tcc.domain.entity.Prato;
