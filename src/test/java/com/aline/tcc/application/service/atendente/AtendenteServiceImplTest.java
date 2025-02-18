@@ -1,10 +1,9 @@
-package com.aline.tcc.service.atendente;
+package com.aline.tcc.application.service.atendente;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 import com.aline.tcc.application.dto.internal.AtendenteRegistrationRequest;
-import com.aline.tcc.application.service.atendente.AtendenteServiceImpl;
 import com.aline.tcc.config.exception.exeptions.EntityAlreadyExistsException;
 import com.aline.tcc.config.exception.exeptions.ResourceNotFoundException;
 import com.aline.tcc.domain.entity.Atendente;
