@@ -8,7 +8,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-@Entity(name = "usuario")
+@Entity(name = "atendente")
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
@@ -37,4 +37,7 @@ public class Atendente {
     @ManyToOne
     @JoinColumn(name = "mesa_id")
     private Mesa mesa;
+
+    @Column(name = "is_admin")
+    private final boolean isAdmin = false;
 }

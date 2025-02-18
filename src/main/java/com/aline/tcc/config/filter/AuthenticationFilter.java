@@ -12,12 +12,14 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.util.Collection;
 import java.util.Date;
 import lombok.AllArgsConstructor;
 import org.springframework.security.authentication.AuthenticationServiceException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 @AllArgsConstructor
@@ -47,8 +49,15 @@ public class AuthenticationFilter extends UsernamePasswordAuthenticationFilter {
             FilterChain chain,
             Authentication authentication) {
 
+        Collection<? extends GrantedAuthority> authorities = authentication.getAuthorities();
+
+        boolean isAdmin =
+                authorities.stream().anyMatch(auth -> auth.getAuthority().equals("ROLE_ADMIN"));
+        String role = isAdmin ? "ROLE_ADMIN" : "ROLE_USER";
+
         String token = JWT.create()
                 .withSubject(authentication.getName())
+                .withClaim("role", role)
                 .withExpiresAt(new Date(System.currentTimeMillis() + 1000 * 60 * 10))
                 .sign(Algorithm.HMAC256(SECRET));
 
