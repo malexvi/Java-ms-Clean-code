@@ -2,22 +2,27 @@ package com.aline.tcc.infrastructure.prato;
 
 import static com.aline.tcc.config.constants.PathConstants.PRATO;
 import static org.hamcrest.Matchers.hasKey;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.aline.tcc.application.dto.internal.CriarPratoRequest;
+import com.aline.tcc.application.service.prato.PratoService;
+import com.aline.tcc.config.exception.exeptions.ResourceNotFoundException;
 import com.aline.tcc.domain.enums.Categoria;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.transaction.Transactional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
@@ -33,6 +38,9 @@ public class PratoControllerImplTest {
     private ObjectMapper objectMapper;
 
     private MockMvc mockMvc;
+
+    @MockitoBean
+    private PratoService pratoService;
 
     @BeforeEach
     public void setup() {
@@ -88,5 +96,53 @@ public class PratoControllerImplTest {
 
         mockMvc.perform(post(PRATO).contentType(MediaType.APPLICATION_JSON).content(requestBody))
                 .andExpect(status().isForbidden());
+    }
+
+    @Test
+    @WithMockUser
+    void testEditarPrato_ValidRequest_ReturnsNoContent() throws Exception {
+        Long pratoId = 1L;
+
+        CriarPratoRequest request = CriarPratoRequest.builder()
+                .name("Prato Atualizado")
+                .description("Descrição atualizada do prato")
+                .price(20.0)
+                .disponivel(true)
+                .categoria(Categoria.SALGADO)
+                .build();
+
+        String requestBody = objectMapper.writeValueAsString(request);
+
+        mockMvc.perform(patch(PRATO + "/{pratoId}", pratoId)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(requestBody))
+                .andExpect(status().isNoContent());
+
+        Mockito.verify(pratoService).editarPrato(pratoId, request);
+    }
+
+    @Test
+    @WithMockUser
+    void testEditarPrato_PratoNotFound_ReturnsNotFound() throws Exception {
+        Long pratoId = 999L;
+
+        CriarPratoRequest request = CriarPratoRequest.builder()
+                .name("Prato Inexistente")
+                .description("Descrição do prato inexistente")
+                .price(15.0)
+                .disponivel(true)
+                .categoria(Categoria.SALGADO)
+                .build();
+
+        String requestBody = objectMapper.writeValueAsString(request);
+
+        Mockito.doThrow(new ResourceNotFoundException("Prato não encontrado título", "Prato não encontrado detalhe"))
+                .when(pratoService)
+                .editarPrato(pratoId, request);
+
+        mockMvc.perform(patch(PRATO + "/{pratoId}", pratoId)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(requestBody))
+                .andExpect(status().isNotFound());
     }
 }

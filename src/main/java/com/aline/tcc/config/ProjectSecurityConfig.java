@@ -17,7 +17,8 @@ import org.springframework.stereotype.Component;
 @Component
 public class ProjectSecurityConfig {
 
-    private final String[] AUTHENTICATED_PATHS = {MESA, PRATO, BATCH};
+    private final String[] AUTHENTICATED_PATHS = {MESA + "/**", PRATO + "/**", BATCH + "/**"};
+
     private final String[] ALLOWED_PATHS = {LOGIN, ATENDENTE};
 
     @Bean

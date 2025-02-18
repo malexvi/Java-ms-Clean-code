@@ -24,7 +24,6 @@ public class PedidoRegistrationRequest {
     private String observacoes;
 
     @Schema(description = "Lista de pratos incluídos no pedido")
-    @NotBlank(message = "A lista de pratos não pode ser nula")
     @Valid
     private List<CriarPratoRequest> pratos;
 }

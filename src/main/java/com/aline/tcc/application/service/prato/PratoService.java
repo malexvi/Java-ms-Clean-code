@@ -8,4 +8,8 @@ public interface PratoService {
     void salvar(CriarPratoRequest request);
 
     void salvarTodos(List<CriarPratoRequest> requests);
+
+    void editarPrato(Long id, CriarPratoRequest request);
+
+    void desativarPrato(Long id);
 }

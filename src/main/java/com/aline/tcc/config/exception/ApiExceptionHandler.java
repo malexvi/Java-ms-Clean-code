@@ -70,6 +70,8 @@ public class ApiExceptionHandler {
 
         for (ObjectError error : validationErrorList) {
             String fieldName = ((FieldError) error).getField();
+            // Remover índices dos nomes dos atributos
+            fieldName = fieldName.replaceAll("\\[\\d+\\]", "");
             String validationMessage = error.getDefaultMessage();
             validationErrors.put(fieldName, validationMessage);
         }
