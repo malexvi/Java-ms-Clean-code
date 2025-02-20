@@ -12,4 +12,6 @@ public interface PratoService {
     void editarPrato(Long id, CriarPratoRequest request);
 
     void desativarPrato(Long id);
+
+    void deletarPrato(Long pratoId);
 }

@@ -31,4 +31,9 @@ public class PratoControllerImpl implements PratoController {
     public void desativarPrato(Long pratoId) {
         pratoService.desativarPrato(pratoId);
     }
+
+    @Override
+    public void deletarPrato(Long pratoId) {
+        pratoService.deletarPrato(pratoId);
+    }
 }

@@ -41,16 +41,24 @@ public class PratoServiceImpl implements PratoService {
 
     @Override
     public void editarPrato(Long id, CriarPratoRequest request) {
-        Prato prato = pratoRepository.encontraPorId(id).orElseThrow(ExceptionFactory::resourceNotFoundException);
-
+        Prato prato = encontrarPorId(id);
         pratoRepository.salvar(toPratoEditar(request, prato));
     }
 
     @Override
     public void desativarPrato(Long id) {
-        Prato prato = pratoRepository.encontraPorId(id).orElseThrow(ExceptionFactory::resourceNotFoundException);
-
+        Prato prato = encontrarPorId(id);
         prato.setDisponivel(false);
         pratoRepository.salvar(prato);
+    }
+
+    @Override
+    public void deletarPrato(Long pratoId) {
+        Prato prato = encontrarPorId(pratoId);
+        pratoRepository.deletar(prato);
+    }
+
+    public Prato encontrarPorId(Long id) {
+        return pratoRepository.encontraPorId(id).orElseThrow(ExceptionFactory::resourceNotFoundException);
     }
 }

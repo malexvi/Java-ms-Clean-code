@@ -2,8 +2,7 @@ package com.aline.tcc.infrastructure.prato;
 
 import static com.aline.tcc.config.constants.PathConstants.PRATO;
 import static org.hamcrest.Matchers.hasKey;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -144,5 +143,31 @@ public class PratoControllerImplTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(requestBody))
                 .andExpect(status().isNotFound());
+    }
+
+    @Test
+    @WithMockUser(roles = "ADMIN")
+    void testDeletarPrato_whenPratoNotFound_thenThrowResourceNotFoundExceptionAndNotFound() {
+        Long pratoId = 1L;
+
+        Mockito.doThrow(new ResourceNotFoundException("Prato não encontrado título", "Prato não encontrado detalhe"))
+                .when(pratoService)
+                .deletarPrato(pratoId);
+
+        try {
+            mockMvc.perform(delete(PRATO + "/{pratoId}", pratoId).contentType(MediaType.APPLICATION_JSON))
+                    .andExpect(status().isNotFound());
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    @Test
+    @WithMockUser(roles = "ADMIN")
+    void testDeletarPrato_whenValidRequest_thenNoContent() throws Exception {
+        Long pratoId = 1L;
+
+        mockMvc.perform(delete(PRATO + "/{pratoId}", pratoId).contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isNoContent());
     }
 }

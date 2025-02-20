@@ -126,4 +126,30 @@ public class PratoServiceImplTest {
 
         verify(pratoRepository).salvar(argThat(savedPrato -> !savedPrato.isDisponivel()));
     }
+
+    @Test
+    void testDeletarPrato_whenPratoDontExists_thenThrowEntityNotFoundException() {
+        Long id = 1L;
+
+        when(pratoRepository.encontraPorId(id)).thenReturn(Optional.empty());
+
+        assertThrows(ResourceNotFoundException.class, () -> pratoService.deletarPrato(id));
+
+        verify(pratoRepository, never()).deletar(any(Prato.class));
+    }
+
+    @Test
+    void testDeletarPrato_whenPratoExists_thenDeletarPrato() {
+        Long id = 1L;
+
+        Prato prato = Prato.builder().build();
+
+        when(pratoRepository.encontraPorId(id)).thenReturn(Optional.of(prato));
+
+        doNothing().when(pratoRepository).deletar(any(Prato.class));
+
+        pratoService.deletarPrato(id);
+
+        verify(pratoRepository).deletar(argThat(deletedPrato -> deletedPrato.equals(prato)));
+    }
 }

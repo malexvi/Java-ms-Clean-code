@@ -31,4 +31,9 @@ public class PratoRepositoryImpl implements PratoRepository {
     public Optional<Prato> encontraPorId(Long id) {
         return jpaPratoRepository.findById(id);
     }
+
+    @Override
+    public void deletar(Prato prato) {
+        jpaPratoRepository.delete(prato);
+    }
 }
