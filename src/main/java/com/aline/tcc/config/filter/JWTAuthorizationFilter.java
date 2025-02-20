@@ -5,13 +5,20 @@ import static com.aline.tcc.config.constants.SecurityConstants.*;
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
 import com.auth0.jwt.exceptions.JWTVerificationException;
+import com.auth0.jwt.interfaces.DecodedJWT;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+import java.util.stream.Collectors;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.filter.OncePerRequestFilter;
 
@@ -31,11 +38,17 @@ public class JWTAuthorizationFilter extends OncePerRequestFilter {
         String token = header.replace(TOKEN_PREFIX_BEARER, "").trim();
 
         try {
-            String user =
-                    JWT.require(Algorithm.HMAC256(SECRET)).build().verify(token).getSubject();
+            DecodedJWT decodedJWT =
+                    JWT.require(Algorithm.HMAC256(SECRET)).build().verify(token);
+            String user = decodedJWT.getSubject();
+
+            String role = decodedJWT.getClaim("role").asString();
+            List<String> roles = role != null ? List.of(role) : new ArrayList<>();
+            Collection<GrantedAuthority> authorities =
+                    roles.stream().map(SimpleGrantedAuthority::new).collect(Collectors.toList());
 
             if (user != null) {
-                Authentication authentication = new UsernamePasswordAuthenticationToken(user, null, null);
+                Authentication authentication = new UsernamePasswordAuthenticationToken(user, null, authorities);
                 SecurityContextHolder.getContext().setAuthentication(authentication);
             }
             filterChain.doFilter(request, response);
