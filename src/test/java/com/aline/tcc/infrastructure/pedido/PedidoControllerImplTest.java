@@ -29,11 +29,12 @@ public class PedidoControllerImplTest {
                 .build();
     }
 
-    /* @WithMockUser
+    /*@WithMockUser
     @Transactional
+    @Test
     void testRegisterPedido_whenValidRequest_thenReturnCreated() throws Exception {
 
-        List<Prato> pratos = new ArrayList<>();
+        List<CriarPratoRequest> pratos = new ArrayList<>();
 
         PedidoRegistrationRequest request = PedidoRegistrationRequest.builder()
                 .status(Status.EM_PREPARO)
@@ -43,12 +44,13 @@ public class PedidoControllerImplTest {
 
         String requestJson = objectMapper.writeValueAsString(request);
 
-        mockMvc.perform(post(PEDIDO).contentType(MediaType.APPLICATION_JSON).content(requestJson))
+        mockMvc.perform(post(MESA).contentType(MediaType.APPLICATION_JSON).content(requestJson))
                 .andExpect(status().isCreated());
     }
 
     @WithMockUser
     @Transactional
+    @Test
     void testRegisterPedido_whenInvalidRequest_thenReturnBadRequest() throws Exception {
 
         PedidoRegistrationRequest request = PedidoRegistrationRequest.builder()
@@ -59,14 +61,15 @@ public class PedidoControllerImplTest {
 
         String requestJson = objectMapper.writeValueAsString(request);
 
-        mockMvc.perform(post(PEDIDO).contentType(MediaType.APPLICATION_JSON).content(requestJson))
+        mockMvc.perform(post(MESA).contentType(MediaType.APPLICATION_JSON).content(requestJson))
                 .andExpect(status().isBadRequest());
     }
 
+    @Test
     @Transactional
     void testRegisterPedido_whenNonAuthenticated_thenReturnUnauthorized() throws Exception {
 
-        List<Prato> pratos = new ArrayList<>();
+        List<CriarPratoRequest> pratos = new ArrayList<>();
 
         PedidoRegistrationRequest request = PedidoRegistrationRequest.builder()
                 .status(Status.EM_PREPARO)
@@ -76,7 +79,7 @@ public class PedidoControllerImplTest {
 
         String requestJson = objectMapper.writeValueAsString(request);
 
-        mockMvc.perform(post(PEDIDO).contentType(MediaType.APPLICATION_JSON).content(requestJson))
+        mockMvc.perform(post(MESA).contentType(MediaType.APPLICATION_JSON).content(requestJson))
                 .andExpect(status().isForbidden());
     }*/
 }

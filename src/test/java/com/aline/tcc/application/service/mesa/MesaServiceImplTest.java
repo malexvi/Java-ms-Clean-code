@@ -2,10 +2,10 @@ package com.aline.tcc.application.service.mesa;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.*;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 import com.aline.tcc.application.dto.internal.MesaPedidoRegistrationRequest;
+import com.aline.tcc.application.dto.internal.MesaRegistrationRequest;
 import com.aline.tcc.application.service.atendente.AtendenteService;
 import com.aline.tcc.config.exception.exeptions.EntityAlreadyExistsException;
 import com.aline.tcc.domain.entity.Atendente;
@@ -17,6 +17,7 @@ import com.aline.tcc.domain.repository.PedidoRepository;
 import com.aline.tcc.utils.MesaBuilder;
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -75,5 +76,25 @@ public class MesaServiceImplTest {
                 .thenReturn(List.of(pedidoExistente));
 
         assertThrows(EntityAlreadyExistsException.class, () -> mesaService.cadastrar(mesa));
+    }
+
+    @Test
+    void testCriarMesa_whenMesaExistsByIdentificador_thenThrowEntityAlreadyExistsException() {
+        var mesaRequest = MesaRegistrationRequest.builder().identificador("123").build();
+
+        when(mesaRepository.encontrarPorIdentificador("123")).thenReturn(Optional.of(new Mesa()));
+
+        assertThrows(EntityAlreadyExistsException.class, () -> mesaService.criarNovaMesa(mesaRequest));
+    }
+
+    @Test
+    void testCriarMesa_whenMesaNotExistsByIdentificador_thenSaveMesa() {
+        var mesaRequest = MesaRegistrationRequest.builder().identificador("123").build();
+
+        when(mesaRepository.encontrarPorIdentificador("123")).thenReturn(Optional.empty());
+
+        mesaService.criarNovaMesa(mesaRequest);
+
+        verify(mesaRepository).salvar(any(Mesa.class));
     }
 }

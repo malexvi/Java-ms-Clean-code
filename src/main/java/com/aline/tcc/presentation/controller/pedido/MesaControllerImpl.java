@@ -1,6 +1,7 @@
 package com.aline.tcc.presentation.controller.pedido;
 
 import com.aline.tcc.application.dto.internal.MesaPedidoRegistrationRequest;
+import com.aline.tcc.application.dto.internal.MesaRegistrationRequest;
 import com.aline.tcc.application.service.mesa.MesaService;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.RestController;
@@ -8,9 +9,14 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @AllArgsConstructor
 // @PreAuthorize("hasRole('user')")
-public class PedidoControllerImpl implements PedidoController {
+public class MesaControllerImpl implements MesaController {
 
     private final MesaService mesaService;
+
+    @Override
+    public void criarMesa(MesaRegistrationRequest request) {
+        mesaService.criarNovaMesa(request);
+    }
 
     @Override
     public void criarPedidoPorMesa(MesaPedidoRegistrationRequest request) {
