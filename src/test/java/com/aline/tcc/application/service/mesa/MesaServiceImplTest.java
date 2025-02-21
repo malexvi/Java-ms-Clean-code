@@ -8,6 +8,7 @@ import com.aline.tcc.application.dto.internal.MesaPedidoRegistrationRequest;
 import com.aline.tcc.application.dto.internal.MesaRegistrationRequest;
 import com.aline.tcc.application.service.atendente.AtendenteService;
 import com.aline.tcc.config.exception.exeptions.EntityAlreadyExistsException;
+import com.aline.tcc.config.exception.exeptions.ResourceNotFoundException;
 import com.aline.tcc.domain.entity.Atendente;
 import com.aline.tcc.domain.entity.Mesa;
 import com.aline.tcc.domain.entity.Pedido;
@@ -94,6 +95,26 @@ public class MesaServiceImplTest {
         when(mesaRepository.encontrarPorIdentificador("123")).thenReturn(Optional.empty());
 
         mesaService.criarNovaMesa(mesaRequest);
+
+        verify(mesaRepository).salvar(any(Mesa.class));
+    }
+
+    @Test
+    void testEditarMesa_whenMesaNotExistsByIdentificador_thenThrowResourceNotFoundException() {
+        var mesaRequest = MesaRegistrationRequest.builder().identificador("123").build();
+
+        when(mesaRepository.encontrarPorIdentificador("123")).thenReturn(Optional.empty());
+
+        assertThrows(ResourceNotFoundException.class, () -> mesaService.atualizarMesa(mesaRequest));
+    }
+
+    @Test
+    void testEditarMesa_whenMesaExistsByIdentificador_thenSaveMesa() {
+        var mesaRequest = MesaRegistrationRequest.builder().identificador("123").build();
+
+        when(mesaRepository.encontrarPorIdentificador("123")).thenReturn(Optional.of(new Mesa()));
+
+        mesaService.atualizarMesa(mesaRequest);
 
         verify(mesaRepository).salvar(any(Mesa.class));
     }

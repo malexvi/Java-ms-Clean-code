@@ -1,4 +1,4 @@
-package com.aline.tcc.presentation.controller.pedido;
+package com.aline.tcc.presentation.controller.mesa;
 
 import static com.aline.tcc.config.constants.PathConstants.MESA;
 import static com.aline.tcc.config.constants.SwaggerConstants.*;
@@ -17,10 +17,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.*;
 
 @Tag(name = "Mesas")
 @RequestMapping(
@@ -73,6 +70,52 @@ public interface MesaController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     void criarMesa(@RequestBody @Valid MesaRegistrationRequest request);
+
+    @Operation(
+            summary = "Atualizar uma mesa",
+            description = "Atualizar uma mesa",
+            responses = {
+                @ApiResponse(
+                        description = "Validation error",
+                        responseCode = "400",
+                        content =
+                                @Content(
+                                        schema = @Schema(implementation = ValidationErrorResponse.class),
+                                        examples =
+                                                @ExampleObject(
+                                                        name = "invalid_arguments",
+                                                        ref = BAD_REQUEST_REGISTER_USER_ERROR))),
+                @ApiResponse(
+                        description = "Internal server error",
+                        responseCode = "500",
+                        content =
+                                @Content(
+                                        schema = @Schema(implementation = ErrorResponse.class),
+                                        examples =
+                                                @ExampleObject(
+                                                        name = "internal_server_error",
+                                                        ref = INTERNAL_SERVER_ERROR))),
+                @ApiResponse(
+                        responseCode = "403",
+                        description = "Forbidden - Insufficient permissions to perform this action",
+                        content =
+                                @Content(
+                                        schema = @Schema(implementation = ErrorResponse.class),
+                                        examples = @ExampleObject(name = "forbiden_error", ref = FORBIDEN_ERROR))),
+                @ApiResponse(
+                        responseCode = "409",
+                        description = "Conflict - There is already a resource with this data",
+                        content =
+                                @Content(
+                                        schema = @Schema(implementation = ErrorResponse.class),
+                                        examples =
+                                                @ExampleObject(
+                                                        name = "conflict_error",
+                                                        ref = CONFLICT_ENTITY_ALREADY_EXISTS_ERROR))),
+            })
+    @PatchMapping
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void atualizarMesa(@RequestBody @Valid MesaRegistrationRequest request);
 
     @Operation(
             summary = "Criar um novo pedido",

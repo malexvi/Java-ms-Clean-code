@@ -8,4 +8,6 @@ public interface MesaService {
     void cadastrar(MesaPedidoRegistrationRequest request);
 
     void criarNovaMesa(MesaRegistrationRequest request);
+
+    void atualizarMesa(MesaRegistrationRequest request);
 }

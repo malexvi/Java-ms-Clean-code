@@ -1,4 +1,4 @@
-package com.aline.tcc.presentation.controller.pedido;
+package com.aline.tcc.presentation.controller.mesa;
 
 import com.aline.tcc.application.dto.internal.MesaPedidoRegistrationRequest;
 import com.aline.tcc.application.dto.internal.MesaRegistrationRequest;
@@ -16,6 +16,11 @@ public class MesaControllerImpl implements MesaController {
     @Override
     public void criarMesa(MesaRegistrationRequest request) {
         mesaService.criarNovaMesa(request);
+    }
+
+    @Override
+    public void atualizarMesa(MesaRegistrationRequest request) {
+        mesaService.atualizarMesa(request);
     }
 
     @Override

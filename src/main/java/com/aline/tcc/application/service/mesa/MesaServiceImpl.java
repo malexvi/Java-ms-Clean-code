@@ -54,4 +54,15 @@ public class MesaServiceImpl implements MesaService {
 
         mesaRepository.salvar(novaMesa);
     }
+
+    @Override
+    public void atualizarMesa(MesaRegistrationRequest request) {
+        Mesa mesa = mesaRepository
+                .encontrarPorIdentificador(request.getIdentificador())
+                .orElseThrow(ExceptionFactory::resourceNotFoundException);
+
+        mesa.setIdentificador(request.getIdentificador());
+
+        mesaRepository.salvar(mesa);
+    }
 }

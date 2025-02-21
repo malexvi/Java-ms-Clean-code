@@ -1,9 +1,11 @@
 package com.aline.tcc.infrastructure.mesa;
 
 import static com.aline.tcc.config.constants.PathConstants.MESA;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.aline.tcc.application.dto.internal.MesaPatchRequest;
 import com.aline.tcc.application.dto.internal.MesaRegistrationRequest;
 import com.aline.tcc.application.service.mesa.MesaService;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -67,11 +69,49 @@ public class MesaControllerImplTest {
     }
 
     @Test
-    void testRegisterMesa_whenUnauthorized_thenReturns401() throws Exception {
-        MesaRegistrationRequest mesaRequest =
-                MesaRegistrationRequest.builder().identificador("MESA001").build();
+    void testRegisterMesa_whenUnauthorized_thenReturns403() throws Exception {
+        MesaPatchRequest mesaRequest =
+                MesaPatchRequest.builder().identificador("MESA001").build();
 
         mockMvc.perform(post(MESA)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(mesaRequest)))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    @WithMockUser
+    void testEditarMesa_whenMesaEditRequestIsInvalid_thenReturns400() throws Exception {
+
+        MesaPatchRequest mesaRequest =
+                MesaPatchRequest.builder().identificador("").build();
+
+        mockMvc.perform(patch(MESA)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(mesaRequest)))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    @WithMockUser
+    void testEditarMesa_whenMesaEditRequestIsValid_thenReturns201() throws Exception {
+
+        MesaPatchRequest mesaRequest =
+                MesaPatchRequest.builder().identificador("MESA001").build();
+
+        mockMvc.perform(patch(MESA)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(mesaRequest)))
+                .andExpect(status().isNoContent());
+    }
+
+    @Test
+    void testEditarMesa_whenUnauthorized_thenReturns403() throws Exception {
+
+        MesaPatchRequest mesaRequest =
+                MesaPatchRequest.builder().identificador("MESA001").build();
+
+        mockMvc.perform(patch(MESA)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(mesaRequest)))
                 .andExpect(status().isForbidden());
