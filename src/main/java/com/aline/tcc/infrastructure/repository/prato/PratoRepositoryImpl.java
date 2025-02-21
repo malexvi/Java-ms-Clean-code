@@ -26,4 +26,14 @@ public class PratoRepositoryImpl implements PratoRepository {
     public void salvarTodos(Iterable<Prato> pratos) {
         jpaPratoRepository.saveAll(pratos);
     }
+
+    @Override
+    public Optional<Prato> encontraPorId(Long id) {
+        return jpaPratoRepository.findById(id);
+    }
+
+    @Override
+    public void deletar(Prato prato) {
+        jpaPratoRepository.delete(prato);
+    }
 }

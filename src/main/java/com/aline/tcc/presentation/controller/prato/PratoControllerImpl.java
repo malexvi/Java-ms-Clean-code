@@ -21,4 +21,19 @@ public class PratoControllerImpl implements PratoController {
     public void cadastrarVariosPratos(List<CriarPratoRequest> requests) {
         pratoService.salvarTodos(requests);
     }
+
+    @Override
+    public void editarPrato(CriarPratoRequest request, Long pratoId) {
+        pratoService.editarPrato(pratoId, request);
+    }
+
+    @Override
+    public void desativarPrato(Long pratoId) {
+        pratoService.desativarPrato(pratoId);
+    }
+
+    @Override
+    public void deletarPrato(Long pratoId) {
+        pratoService.deletarPrato(pratoId);
+    }
 }

@@ -3,12 +3,9 @@ package com.aline.tcc.domain.entity;
 import jakarta.persistence.*;
 import java.time.LocalDate;
 import java.util.List;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
-@Entity(name = "usuario")
+@Entity(name = "atendente")
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
@@ -31,10 +28,14 @@ public class Atendente {
     @Column(name = "data_cadastro")
     private LocalDate dataCadastro;
 
+    @ToString.Exclude
     @OneToMany(mappedBy = "atendente")
     private List<Pedido> pedidos;
 
     @ManyToOne
     @JoinColumn(name = "mesa_id")
     private Mesa mesa;
+
+    @Column(name = "is_admin", updatable = false)
+    private boolean isAdmin = false;
 }

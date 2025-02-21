@@ -17,10 +17,8 @@ import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
 
 @Tag(name = "Prato")
 @RequestMapping(
@@ -119,4 +117,164 @@ public interface PratoController {
     @PostMapping("/batch")
     @ResponseStatus(HttpStatus.CREATED)
     void cadastrarVariosPratos(@RequestBody List<CriarPratoRequest> request);
+
+    @Operation(
+            summary = "Editar um prato",
+            description = "Editar um prato",
+            responses = {
+                @ApiResponse(
+                        description = "",
+                        responseCode = "204",
+                        content =
+                                @Content(
+                                        schema = @Schema(implementation = Void.class),
+                                        examples = @ExampleObject(name = "no_content", ref = NO_CONTENT_RESPONSE))),
+                @ApiResponse(
+                        description = "Validation error",
+                        responseCode = "400",
+                        content =
+                                @Content(
+                                        schema = @Schema(implementation = ValidationErrorResponse.class),
+                                        examples =
+                                                @ExampleObject(
+                                                        name = "invalid_arguments",
+                                                        ref = BAD_REQUEST_REGISTER_USER_ERROR))),
+                @ApiResponse(
+                        description = "Internal server error",
+                        responseCode = "500",
+                        content =
+                                @Content(
+                                        schema = @Schema(implementation = ErrorResponse.class),
+                                        examples =
+                                                @ExampleObject(
+                                                        name = "internal_server_error",
+                                                        ref = INTERNAL_SERVER_ERROR))),
+                @ApiResponse(
+                        responseCode = "403",
+                        description = "Forbidden - Insufficient permissions to perform this action",
+                        content =
+                                @Content(
+                                        schema = @Schema(implementation = ErrorResponse.class),
+                                        examples = @ExampleObject(name = "forbiden_error", ref = FORBIDEN_ERROR))),
+                @ApiResponse(
+                        responseCode = "409",
+                        description = "Conflict - There is already a resource with this data",
+                        content =
+                                @Content(
+                                        schema = @Schema(implementation = ErrorResponse.class),
+                                        examples =
+                                                @ExampleObject(
+                                                        name = "conflict_error",
+                                                        ref = CONFLICT_ENTITY_ALREADY_EXISTS_ERROR))),
+            })
+    @PatchMapping("/{pratoId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void editarPrato(@RequestBody @Valid CriarPratoRequest request, @PathVariable("pratoId") Long pratoId);
+
+    @Operation(
+            summary = "Desativar um prato",
+            description = "Desativar um prato",
+            responses = {
+                @ApiResponse(
+                        description = "",
+                        responseCode = "204",
+                        content =
+                                @Content(
+                                        schema = @Schema(),
+                                        examples = @ExampleObject(name = "no_content", ref = NO_CONTENT_RESPONSE))),
+                @ApiResponse(
+                        description = "Validation error",
+                        responseCode = "400",
+                        content =
+                                @Content(
+                                        schema = @Schema(implementation = ValidationErrorResponse.class),
+                                        examples =
+                                                @ExampleObject(
+                                                        name = "invalid_arguments",
+                                                        ref = BAD_REQUEST_REGISTER_USER_ERROR))),
+                @ApiResponse(
+                        description = "Internal server error",
+                        responseCode = "500",
+                        content =
+                                @Content(
+                                        schema = @Schema(implementation = ErrorResponse.class),
+                                        examples =
+                                                @ExampleObject(
+                                                        name = "internal_server_error",
+                                                        ref = INTERNAL_SERVER_ERROR))),
+                @ApiResponse(
+                        responseCode = "403",
+                        description = "Forbidden - Insufficient permissions to perform this action",
+                        content =
+                                @Content(
+                                        schema = @Schema(implementation = ErrorResponse.class),
+                                        examples = @ExampleObject(name = "forbiden_error", ref = FORBIDEN_ERROR))),
+                @ApiResponse(
+                        responseCode = "409",
+                        description = "Conflict - There is already a resource with this data",
+                        content =
+                                @Content(
+                                        schema = @Schema(implementation = ErrorResponse.class),
+                                        examples =
+                                                @ExampleObject(
+                                                        name = "conflict_error",
+                                                        ref = CONFLICT_ENTITY_ALREADY_EXISTS_ERROR))),
+            })
+    @PatchMapping("/desativar/{pratoId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void desativarPrato(@PathVariable("pratoId") Long pratoId);
+
+    @Operation(
+            summary = "Deletar um prato",
+            description = "Deletar um prato",
+            responses = {
+                @ApiResponse(
+                        description = "",
+                        responseCode = "204",
+                        content =
+                                @Content(
+                                        schema = @Schema(),
+                                        examples = @ExampleObject(name = "no_content", ref = NO_CONTENT_RESPONSE))),
+                @ApiResponse(
+                        description = "Validation error",
+                        responseCode = "400",
+                        content =
+                                @Content(
+                                        schema = @Schema(implementation = ValidationErrorResponse.class),
+                                        examples =
+                                                @ExampleObject(
+                                                        name = "invalid_arguments",
+                                                        ref = BAD_REQUEST_REGISTER_USER_ERROR))),
+                @ApiResponse(
+                        description = "Internal server error",
+                        responseCode = "500",
+                        content =
+                                @Content(
+                                        schema = @Schema(implementation = ErrorResponse.class),
+                                        examples =
+                                                @ExampleObject(
+                                                        name = "internal_server_error",
+                                                        ref = INTERNAL_SERVER_ERROR))),
+                @ApiResponse(
+                        responseCode = "403",
+                        description = "Forbidden - Insufficient permissions to perform this action",
+                        content =
+                                @Content(
+                                        schema = @Schema(implementation = ErrorResponse.class),
+                                        examples = @ExampleObject(name = "forbiden_error", ref = FORBIDEN_ERROR))),
+                @ApiResponse(
+                        responseCode = "409",
+                        description = "Conflict - There is already a resource with this data",
+                        content =
+                                @Content(
+                                        schema = @Schema(implementation = ErrorResponse.class),
+                                        examples =
+                                                @ExampleObject(
+                                                        name = "conflict_error",
+                                                        ref = CONFLICT_ENTITY_ALREADY_EXISTS_ERROR))),
+            })
+    @DeleteMapping("/{pratoId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
+    void deletarPrato(@PathVariable("pratoId") Long pratoId);
 }

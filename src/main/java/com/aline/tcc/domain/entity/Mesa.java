@@ -1,6 +1,7 @@
 package com.aline.tcc.domain.entity;
 
 import jakarta.persistence.*;
+import jakarta.persistence.FetchType;
 import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -23,6 +24,6 @@ public class Mesa {
     @Column(nullable = false, unique = true)
     private String identificador;
 
-    @OneToMany(mappedBy = "mesa", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "mesa", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
     private List<Pedido> pedidos;
 }

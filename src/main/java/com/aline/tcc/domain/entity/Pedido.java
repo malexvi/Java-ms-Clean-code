@@ -39,7 +39,7 @@ public class Pedido {
     @JoinColumn(name = "mesa_id")
     private Mesa mesa;
 
-    @OneToMany(mappedBy = "pedido", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "pedido", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     private List<ItemPedido> itens;
 
     public void adicionarItem(ItemPedido item) {

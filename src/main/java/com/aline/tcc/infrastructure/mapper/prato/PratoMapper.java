@@ -19,6 +19,17 @@ public class PratoMapper {
                 .build();
     }
 
+    public static Prato toPratoEditar(CriarPratoRequest request, Prato prato) {
+        return Prato.builder()
+                .id(prato.getId())
+                .name(normalizar(request.getName()))
+                .description(request.getDescription())
+                .preco(request.getPrice())
+                .disponivel(request.isDisponivel())
+                .categoria(request.getCategoria())
+                .build();
+    }
+
     public static ItemPedido toItemPedidoMesa(CriarPratoRequest pratoRequest, Pedido pedido) {
 
         Prato prato = Prato.builder()

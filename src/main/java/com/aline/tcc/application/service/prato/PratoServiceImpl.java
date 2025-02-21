@@ -2,6 +2,7 @@ package com.aline.tcc.application.service.prato;
 
 import static com.aline.tcc.application.util.Utils.normalizar;
 import static com.aline.tcc.infrastructure.mapper.prato.PratoMapper.toPrato;
+import static com.aline.tcc.infrastructure.mapper.prato.PratoMapper.toPratoEditar;
 
 import com.aline.tcc.application.dto.internal.CriarPratoRequest;
 import com.aline.tcc.config.exception.ExceptionFactory;
@@ -36,5 +37,28 @@ public class PratoServiceImpl implements PratoService {
 
         List<Prato> pratos = pratoHelper.converterParaEntidades(requests);
         pratoRepository.salvarTodos(pratos);
+    }
+
+    @Override
+    public void editarPrato(Long id, CriarPratoRequest request) {
+        Prato prato = encontrarPorId(id);
+        pratoRepository.salvar(toPratoEditar(request, prato));
+    }
+
+    @Override
+    public void desativarPrato(Long id) {
+        Prato prato = encontrarPorId(id);
+        prato.setDisponivel(false);
+        pratoRepository.salvar(prato);
+    }
+
+    @Override
+    public void deletarPrato(Long pratoId) {
+        Prato prato = encontrarPorId(pratoId);
+        pratoRepository.deletar(prato);
+    }
+
+    public Prato encontrarPorId(Long id) {
+        return pratoRepository.encontraPorId(id).orElseThrow(ExceptionFactory::resourceNotFoundException);
     }
 }

@@ -7,6 +7,7 @@ import static org.mockito.Mockito.*;
 import com.aline.tcc.application.dto.internal.CriarPratoRequest;
 import com.aline.tcc.application.util.Utils;
 import com.aline.tcc.config.exception.exeptions.EntityAlreadyExistsException;
+import com.aline.tcc.config.exception.exeptions.ResourceNotFoundException;
 import com.aline.tcc.domain.entity.Prato;
 import com.aline.tcc.domain.repository.PratoRepository;
 import java.util.Optional;
@@ -67,5 +68,88 @@ public class PratoServiceImplTest {
 
         verify(pratoRepository)
                 .salvar(argThat(savedPrato -> savedPrato.getName().equals(nomeNormalizado)));
+    }
+
+    @Test
+    void testEditarPrato_whenPratoDontExists_thenThrowEntityNotFoundException() {
+        Long id = 1L;
+
+        when(pratoRepository.encontraPorId(id)).thenReturn(Optional.empty());
+
+        assertThrows(
+                ResourceNotFoundException.class,
+                () -> pratoService.editarPrato(id, CriarPratoRequest.builder().build()));
+
+        verify(pratoRepository, never()).salvar(any(Prato.class));
+    }
+
+    @Test
+    void testEditarPrato_whenPratoExists_thenEditarPrato() {
+        Long id = 1L;
+        String name = "Carne Assada";
+        String nomeNormalizado = Utils.normalizar(name);
+
+        Prato prato = Prato.builder().name(nomeNormalizado).build();
+
+        when(pratoRepository.encontraPorId(id)).thenReturn(Optional.of(prato));
+
+        doNothing().when(pratoRepository).salvar(any(Prato.class));
+
+        pratoService.editarPrato(id, CriarPratoRequest.builder().name(name).build());
+
+        verify(pratoRepository)
+                .salvar(argThat(savedPrato -> savedPrato.getName().equals(nomeNormalizado)));
+    }
+
+    @Test
+    void testDesativarPrato_whenPratoDontExists_thenThrowEntityNotFoundException() {
+        Long id = 1L;
+
+        when(pratoRepository.encontraPorId(id)).thenReturn(Optional.empty());
+
+        assertThrows(ResourceNotFoundException.class, () -> pratoService.desativarPrato(id));
+
+        verify(pratoRepository, never()).salvar(any(Prato.class));
+    }
+
+    @Test
+    void testDesativarPrato_whenPratoExists_thenDesativarPrato() {
+        Long id = 1L;
+
+        Prato prato = Prato.builder().build();
+
+        when(pratoRepository.encontraPorId(id)).thenReturn(Optional.of(prato));
+
+        doNothing().when(pratoRepository).salvar(any(Prato.class));
+
+        pratoService.desativarPrato(id);
+
+        verify(pratoRepository).salvar(argThat(savedPrato -> !savedPrato.isDisponivel()));
+    }
+
+    @Test
+    void testDeletarPrato_whenPratoDontExists_thenThrowEntityNotFoundException() {
+        Long id = 1L;
+
+        when(pratoRepository.encontraPorId(id)).thenReturn(Optional.empty());
+
+        assertThrows(ResourceNotFoundException.class, () -> pratoService.deletarPrato(id));
+
+        verify(pratoRepository, never()).deletar(any(Prato.class));
+    }
+
+    @Test
+    void testDeletarPrato_whenPratoExists_thenDeletarPrato() {
+        Long id = 1L;
+
+        Prato prato = Prato.builder().build();
+
+        when(pratoRepository.encontraPorId(id)).thenReturn(Optional.of(prato));
+
+        doNothing().when(pratoRepository).deletar(any(Prato.class));
+
+        pratoService.deletarPrato(id);
+
+        verify(pratoRepository).deletar(argThat(deletedPrato -> deletedPrato.equals(prato)));
     }
 }

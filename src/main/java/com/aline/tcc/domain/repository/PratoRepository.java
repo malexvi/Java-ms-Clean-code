@@ -10,4 +10,8 @@ public interface PratoRepository {
     void salvar(Prato prato);
 
     void salvarTodos(Iterable<Prato> pratos);
+
+    Optional<Prato> encontraPorId(Long id);
+
+    void deletar(Prato prato);
 }
