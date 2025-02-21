@@ -6,6 +6,7 @@ import static com.aline.tcc.config.doc.SwaggerRef.INTERNAL_SERVER_ERROR;
 
 import com.aline.tcc.application.dto.errors.ErrorResponse;
 import com.aline.tcc.application.dto.errors.ValidationErrorResponse;
+import com.aline.tcc.application.dto.internal.MesaPedidoGetResponse;
 import com.aline.tcc.application.dto.internal.MesaPedidoRegistrationRequest;
 import com.aline.tcc.application.dto.internal.MesaRegistrationRequest;
 import io.swagger.v3.oas.annotations.Operation;
@@ -199,4 +200,50 @@ public interface MesaController {
     @PostMapping("/pedido")
     @ResponseStatus(HttpStatus.CREATED)
     void criarPedidoPorMesa(@Valid @RequestBody MesaPedidoRegistrationRequest request);
+
+    @Operation(
+            summary = "Obter todos os pedidos de uma mesa",
+            description = "Obter todos os pedidos de uma mesa",
+            responses = {
+                @ApiResponse(
+                        description = "Validation error",
+                        responseCode = "400",
+                        content =
+                                @Content(
+                                        schema = @Schema(implementation = ValidationErrorResponse.class),
+                                        examples =
+                                                @ExampleObject(
+                                                        name = "invalid_arguments",
+                                                        ref = BAD_REQUEST_REGISTER_USER_ERROR))),
+                @ApiResponse(
+                        description = "Internal server error",
+                        responseCode = "500",
+                        content =
+                                @Content(
+                                        schema = @Schema(implementation = ErrorResponse.class),
+                                        examples =
+                                                @ExampleObject(
+                                                        name = "internal_server_error",
+                                                        ref = INTERNAL_SERVER_ERROR))),
+                @ApiResponse(
+                        responseCode = "403",
+                        description = "Forbidden - Insufficient permissions to perform this action",
+                        content =
+                                @Content(
+                                        schema = @Schema(implementation = ErrorResponse.class),
+                                        examples = @ExampleObject(name = "forbiden_error", ref = FORBIDEN_ERROR))),
+                @ApiResponse(
+                        responseCode = "409",
+                        description = "Conflict - There is already a resource with this data",
+                        content =
+                                @Content(
+                                        schema = @Schema(implementation = ErrorResponse.class),
+                                        examples =
+                                                @ExampleObject(
+                                                        name = "conflict_error",
+                                                        ref = CONFLICT_ENTITY_ALREADY_EXISTS_ERROR))),
+            })
+    @GetMapping("/{mesaId}")
+    @ResponseStatus(HttpStatus.OK)
+    MesaPedidoGetResponse obterTodosPedidosPorMesa(@PathVariable Long mesaId);
 }

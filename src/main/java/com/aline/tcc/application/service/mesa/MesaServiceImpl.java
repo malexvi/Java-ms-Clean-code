@@ -1,5 +1,8 @@
 package com.aline.tcc.application.service.mesa;
 
+import static com.aline.tcc.infrastructure.mapper.mesa.MesaMapper.toMesaGet;
+
+import com.aline.tcc.application.dto.internal.MesaPedidoGetResponse;
 import com.aline.tcc.application.dto.internal.MesaPedidoRegistrationRequest;
 import com.aline.tcc.application.dto.internal.MesaRegistrationRequest;
 import com.aline.tcc.application.service.atendente.AtendenteService;
@@ -71,5 +74,13 @@ public class MesaServiceImpl implements MesaService {
         Mesa mesa = mesaRepository.encontrarMesaPorId(mesaId).orElseThrow(ExceptionFactory::resourceNotFoundException);
 
         mesaRepository.remover(mesa);
+    }
+
+    @Override
+    public MesaPedidoGetResponse obterTodosPedidosPorMesa(Long mesaId) {
+
+        Mesa mesa = mesaRepository.encontrarMesaPorId(mesaId).orElseThrow(ExceptionFactory::resourceNotFoundException);
+
+        return toMesaGet(mesa);
     }
 }
