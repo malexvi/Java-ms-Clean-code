@@ -8,4 +8,8 @@ public interface MesaRepository {
     void salvar(Mesa mesa);
 
     Optional<Mesa> encontrarPorIdentificador(String numero);
+
+    Optional<Mesa> encontrarMesaPorId(Long id);
+
+    void remover(Mesa mesa);
 }

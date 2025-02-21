@@ -65,4 +65,11 @@ public class MesaServiceImpl implements MesaService {
 
         mesaRepository.salvar(mesa);
     }
+
+    @Override
+    public void apagarMesa(Long mesaId) {
+        Mesa mesa = mesaRepository.encontrarMesaPorId(mesaId).orElseThrow(ExceptionFactory::resourceNotFoundException);
+
+        mesaRepository.remover(mesa);
+    }
 }

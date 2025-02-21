@@ -14,6 +14,11 @@ public class MesaControllerImpl implements MesaController {
     private final MesaService mesaService;
 
     @Override
+    public void apagarMesa(Long mesaId) {
+        mesaService.apagarMesa(mesaId);
+    }
+
+    @Override
     public void criarMesa(MesaRegistrationRequest request) {
         mesaService.criarNovaMesa(request);
     }

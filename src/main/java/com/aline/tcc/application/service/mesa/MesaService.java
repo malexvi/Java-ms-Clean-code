@@ -10,4 +10,6 @@ public interface MesaService {
     void criarNovaMesa(MesaRegistrationRequest request);
 
     void atualizarMesa(MesaRegistrationRequest request);
+
+    void apagarMesa(Long mesaId);
 }

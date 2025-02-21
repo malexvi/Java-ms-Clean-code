@@ -21,4 +21,14 @@ public class MesaRepositoryImpl implements MesaRepository {
     public Optional<Mesa> encontrarPorIdentificador(String numero) {
         return jpaMesaRepository.findByIdentificador(numero);
     }
+
+    @Override
+    public Optional<Mesa> encontrarMesaPorId(Long id) {
+        return jpaMesaRepository.findById(id);
+    }
+
+    @Override
+    public void remover(Mesa mesa) {
+        jpaMesaRepository.delete(mesa);
+    }
 }

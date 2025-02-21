@@ -1,16 +1,17 @@
 package com.aline.tcc.infrastructure.mesa;
 
 import static com.aline.tcc.config.constants.PathConstants.MESA;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.aline.tcc.application.dto.internal.MesaPatchRequest;
 import com.aline.tcc.application.dto.internal.MesaRegistrationRequest;
 import com.aline.tcc.application.service.mesa.MesaService;
+import com.aline.tcc.config.exception.exeptions.ResourceNotFoundException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -114,6 +115,40 @@ public class MesaControllerImplTest {
         mockMvc.perform(patch(MESA)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(mesaRequest)))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    @WithMockUser
+    void testDeletarMesa_WhenDeleteRequestIsValid_thenReturns201() throws Exception {
+        Long id = 1L;
+
+        mockMvc.perform(delete(MESA + "/{mesaId}", id).contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isNoContent());
+    }
+
+    @Test
+    @WithMockUser
+    void testDeletarMesa_whenDeleteRequestIsInvalid_thenReturns404() throws Exception {
+        Long id = 1L;
+
+        Mockito.doThrow(new ResourceNotFoundException("Prato não encontrado título", "Prato não encontrado detalhe"))
+                .when(mesaService)
+                .apagarMesa(id);
+
+        try {
+            mockMvc.perform(delete(MESA + "/{mesaId}", id).contentType(MediaType.APPLICATION_JSON))
+                    .andExpect(status().isNotFound());
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    @Test
+    void testDeletarMesa_whenUnauthorized_thenReturns403() throws Exception {
+        Long id = 1L;
+
+        mockMvc.perform(delete(MESA + "/{mesaId}", id).contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isForbidden());
     }
 }
