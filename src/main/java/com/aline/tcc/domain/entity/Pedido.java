@@ -9,7 +9,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-@Entity(name = "pedido")
+@Entity
+@Table(name = "pedido")
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor

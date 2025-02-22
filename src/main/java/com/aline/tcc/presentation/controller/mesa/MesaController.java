@@ -151,55 +151,9 @@ public interface MesaController {
                                                         name = "conflict_error",
                                                         ref = CONFLICT_ENTITY_ALREADY_EXISTS_ERROR))),
             })
-    @PatchMapping
+    @PatchMapping("/{mesaId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    void atualizarMesa(@RequestBody @Valid MesaRegistrationRequest request);
-
-    @Operation(
-            summary = "Criar um novo pedido",
-            description = "Registrar um novo pedido",
-            responses = {
-                @ApiResponse(
-                        description = "Validation error",
-                        responseCode = "400",
-                        content =
-                                @Content(
-                                        schema = @Schema(implementation = ValidationErrorResponse.class),
-                                        examples =
-                                                @ExampleObject(
-                                                        name = "invalid_arguments",
-                                                        ref = BAD_REQUEST_REGISTER_USER_ERROR))),
-                @ApiResponse(
-                        description = "Internal server error",
-                        responseCode = "500",
-                        content =
-                                @Content(
-                                        schema = @Schema(implementation = ErrorResponse.class),
-                                        examples =
-                                                @ExampleObject(
-                                                        name = "internal_server_error",
-                                                        ref = INTERNAL_SERVER_ERROR))),
-                @ApiResponse(
-                        responseCode = "403",
-                        description = "Forbidden - Insufficient permissions to perform this action",
-                        content =
-                                @Content(
-                                        schema = @Schema(implementation = ErrorResponse.class),
-                                        examples = @ExampleObject(name = "forbiden_error", ref = FORBIDEN_ERROR))),
-                @ApiResponse(
-                        responseCode = "409",
-                        description = "Conflict - There is already a resource with this data",
-                        content =
-                                @Content(
-                                        schema = @Schema(implementation = ErrorResponse.class),
-                                        examples =
-                                                @ExampleObject(
-                                                        name = "conflict_error",
-                                                        ref = CONFLICT_ENTITY_ALREADY_EXISTS_ERROR))),
-            })
-    @PostMapping("/pedido")
-    @ResponseStatus(HttpStatus.CREATED)
-    void criarPedidoPorMesa(@Valid @RequestBody MesaPedidoRegistrationRequest request);
+    void atualizarMesa(@PathVariable("mesaId") Long id, @RequestBody @Valid MesaRegistrationRequest request);
 
     @Operation(
             summary = "Obter todos os pedidos de uma mesa",

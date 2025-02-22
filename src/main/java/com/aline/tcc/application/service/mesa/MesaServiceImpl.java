@@ -28,23 +28,27 @@ public class MesaServiceImpl implements MesaService {
     private final AtendenteService atendenteService;
     private final PedidoRepository pedidoRepository;
 
-    @Override
+    /*@Override
     @Transactional
     public void cadastrar(MesaPedidoRegistrationRequest request) {
 
         Atendente atendente = atendenteService.encontraUsuarioPelaAutenticacao();
 
         List<Status> statusExcluidos = List.of(Status.CANCELADO, Status.CONCLUIDO);
+
+        Mesa mesa = mesaRepository.encontrarMesaPorId(request.getMesaId()).orElseThrow(
+                ExceptionFactory::resourceNotFoundException
+        );
         List<Pedido> pedidosExistentes =
-                pedidoRepository.encontraPorIdentificadorMesaEStatusNotIn(request.getIdentificador(), statusExcluidos);
+                pedidoRepository.encontraPorIdentificadorMesaEStatusNotIn(mesa.getIdentificador(), statusExcluidos);
 
         if (pedidosExistentes.isEmpty()) {
-            Mesa mesa = MesaMapper.toMesa(request, atendente);
+            Mesa mesaParaSalvarComPedido = MesaMapper.toMesa(request, atendente);
             mesaRepository.salvar(mesa);
         } else {
             throw ExceptionFactory.entityAlreadyExistsException("TODO: Já existe pedido paraa mesa");
         }
-    }
+    }*/
 
     @Override
     public void criarNovaMesa(MesaRegistrationRequest request) {
@@ -59,9 +63,9 @@ public class MesaServiceImpl implements MesaService {
     }
 
     @Override
-    public void atualizarMesa(MesaRegistrationRequest request) {
+    public void atualizarMesa(Long id, MesaRegistrationRequest request) {
         Mesa mesa = mesaRepository
-                .encontrarPorIdentificador(request.getIdentificador())
+                .encontrarMesaPorId(id)
                 .orElseThrow(ExceptionFactory::resourceNotFoundException);
 
         mesa.setIdentificador(request.getIdentificador());

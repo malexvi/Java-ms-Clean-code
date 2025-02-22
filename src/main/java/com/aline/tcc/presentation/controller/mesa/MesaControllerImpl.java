@@ -25,13 +25,8 @@ public class MesaControllerImpl implements MesaController {
     }
 
     @Override
-    public void atualizarMesa(MesaRegistrationRequest request) {
-        mesaService.atualizarMesa(request);
-    }
-
-    @Override
-    public void criarPedidoPorMesa(MesaPedidoRegistrationRequest request) {
-        mesaService.cadastrar(request);
+    public void atualizarMesa(Long id, MesaRegistrationRequest request) {
+        mesaService.atualizarMesa(id, request);
     }
 
     @Override

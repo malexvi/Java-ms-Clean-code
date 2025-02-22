@@ -13,7 +13,7 @@ public class MesaBuilder {
 
     public static MesaPedidoRegistrationRequest mesaRegistrationRequest() {
         return MesaPedidoRegistrationRequest.builder()
-                .identificador("MESA-001")
+                .mesaId(1L)
                 .pedidos(List.of(criarPedido()))
                 .build();
     }
@@ -22,7 +22,7 @@ public class MesaBuilder {
         return PedidoRegistrationRequest.builder()
                 .status(Status.PENDENTE)
                 .observacoes("alguma_observação")
-                .pratos(criarPratos())
+                .pratosIds(List.of(1L, 2L))
                 .build();
     }
 

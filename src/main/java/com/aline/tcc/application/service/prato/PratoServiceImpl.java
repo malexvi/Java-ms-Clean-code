@@ -31,7 +31,7 @@ public class PratoServiceImpl implements PratoService {
     }
 
     @Override
-    public void salvarTodos(List<CriarPratoRequest> requests) {
+    public void salvarTodosPratos(List<CriarPratoRequest> requests) {
         pratoHelper.validarPratosDuplicados(requests);
         pratoHelper.validarPratosExistentes(requests);
 

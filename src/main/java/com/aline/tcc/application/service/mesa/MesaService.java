@@ -6,11 +6,9 @@ import com.aline.tcc.application.dto.internal.MesaRegistrationRequest;
 
 public interface MesaService {
 
-    void cadastrar(MesaPedidoRegistrationRequest request);
-
     void criarNovaMesa(MesaRegistrationRequest request);
 
-    void atualizarMesa(MesaRegistrationRequest request);
+    void atualizarMesa(Long id, MesaRegistrationRequest request);
 
     void apagarMesa(Long mesaId);
 
