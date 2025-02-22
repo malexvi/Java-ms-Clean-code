@@ -25,7 +25,7 @@ import java.util.List;
 public class CriarPedidoRequest {
 
     @Schema(description = "ID da mesa", example = "1")
-    @NotBlank(message = "O ID da mesa é obrigatório.")
+    //@NotBlank(message = "O ID da mesa é obrigatório.")
     private Long mesaId;
 
     @Schema(description = "Status do pedido", example = "PENDENTE")
@@ -38,7 +38,6 @@ public class CriarPedidoRequest {
     @Schema(description = "Lista de IDs dos itens do pedido", example = "[1, 2, 3]")
     @NotEmpty(message = "A lista de pratos não pode estar vazia.")
     @Size(min = 1, message = "É necessário informar ao menos um prato no pedido.")
-    @Valid
     private List<@NotNull(message = "O ID do prato não pode ser nulo.") Long> itens;
 
 }
