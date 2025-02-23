@@ -3,16 +3,15 @@ package com.aline.tcc.domain.entity;
 import jakarta.persistence.*;
 import jakarta.persistence.FetchType;
 import java.util.List;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 @Entity
 @Table(name = "mesa")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@Getter
+@Setter
 @Builder
 public class Mesa {
 

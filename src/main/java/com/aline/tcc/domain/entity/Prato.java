@@ -3,16 +3,14 @@ package com.aline.tcc.domain.entity;
 import com.aline.tcc.domain.enums.Categoria;
 import jakarta.persistence.*;
 import java.util.List;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 @Entity
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-@Data
+@Getter
+@Setter
 public class Prato {
 
     @Id

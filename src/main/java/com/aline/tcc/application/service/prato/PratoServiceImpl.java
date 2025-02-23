@@ -1,8 +1,7 @@
 package com.aline.tcc.application.service.prato;
 
 import static com.aline.tcc.application.util.Utils.normalizar;
-import static com.aline.tcc.infrastructure.mapper.prato.PratoMapper.toPrato;
-import static com.aline.tcc.infrastructure.mapper.prato.PratoMapper.toPratoEditar;
+import static com.aline.tcc.infrastructure.mapper.prato.PratoMapper.*;
 
 import com.aline.tcc.application.dto.internal.CriarPratoRequest;
 import com.aline.tcc.config.exception.ExceptionFactory;
