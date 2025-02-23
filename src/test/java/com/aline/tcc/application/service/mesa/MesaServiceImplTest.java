@@ -16,7 +16,6 @@ import com.aline.tcc.domain.enums.Status;
 import com.aline.tcc.domain.repository.MesaRepository;
 import com.aline.tcc.domain.repository.PedidoRepository;
 import com.aline.tcc.utils.MesaBuilder;
-import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
@@ -48,24 +47,24 @@ public class MesaServiceImplTest {
         mesa = MesaBuilder.mesaRegistrationRequest();
     }
 
-/*
-    @Test
-    void testCadastrarPedido_whenNotExists_thenSaveMesa() {
-        Atendente atendente = new Atendente();
+    /*
+        @Test
+        void testCadastrarPedido_whenNotExists_thenSaveMesa() {
+            Atendente atendente = new Atendente();
 
-        List<Status> statusExcluidos = List.of(Status.CANCELADO, Status.CONCLUIDO);
+            List<Status> statusExcluidos = List.of(Status.CANCELADO, Status.CONCLUIDO);
 
-        when(atendenteService.encontraUsuarioPelaAutenticacao()).thenReturn(atendente);
-        when(pedidoRepository.encontraPorIdentificadorMesaEStatusNotIn(anyString(), eq(statusExcluidos)))
-                .thenReturn(Collections.emptyList());
+            when(atendenteService.encontraUsuarioPelaAutenticacao()).thenReturn(atendente);
+            when(pedidoRepository.encontraPorIdentificadorMesaEStatusNotIn(anyString(), eq(statusExcluidos)))
+                    .thenReturn(Collections.emptyList());
 
-        mesaService.cadastrar(mesa);
+            mesaService.cadastrar(mesa);
 
-        verify(mesaRepository).salvar(any(Mesa.class));
-    }
-*/
+            verify(mesaRepository).salvar(any(Mesa.class));
+        }
+    */
 
-/*    @Test
+    /*    @Test
     void testCadastrarPedido_whenExists_thenThrowEntityAlreadyExistsException() {
         Atendente atendente = new Atendente();
 

@@ -25,6 +25,7 @@ public class Pedido {
     @Column(name = "data_pedido")
     private LocalDate dataPedido;
 
+    @Enumerated(EnumType.STRING)
     private Status status;
 
     @Column(name = "preco_total")

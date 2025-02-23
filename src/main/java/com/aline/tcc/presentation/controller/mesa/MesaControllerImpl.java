@@ -1,7 +1,6 @@
 package com.aline.tcc.presentation.controller.mesa;
 
 import com.aline.tcc.application.dto.internal.MesaPedidoGetResponse;
-import com.aline.tcc.application.dto.internal.MesaPedidoRegistrationRequest;
 import com.aline.tcc.application.dto.internal.MesaRegistrationRequest;
 import com.aline.tcc.application.service.mesa.MesaService;
 import lombok.AllArgsConstructor;

@@ -1,12 +1,9 @@
 package com.aline.tcc.infrastructure.mapper.mesa;
 
-
 import com.aline.tcc.application.dto.internal.*;
-import com.aline.tcc.domain.entity.Atendente;
 import com.aline.tcc.domain.entity.ItemPedido;
 import com.aline.tcc.domain.entity.Mesa;
 import com.aline.tcc.domain.entity.Pedido;
-import java.util.List;
 import java.util.stream.Collectors;
 
 public class MesaMapper {

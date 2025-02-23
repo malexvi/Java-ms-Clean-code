@@ -7,7 +7,6 @@ import static com.aline.tcc.config.doc.SwaggerRef.INTERNAL_SERVER_ERROR;
 import com.aline.tcc.application.dto.errors.ErrorResponse;
 import com.aline.tcc.application.dto.errors.ValidationErrorResponse;
 import com.aline.tcc.application.dto.internal.MesaPedidoGetResponse;
-import com.aline.tcc.application.dto.internal.MesaPedidoRegistrationRequest;
 import com.aline.tcc.application.dto.internal.MesaRegistrationRequest;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;

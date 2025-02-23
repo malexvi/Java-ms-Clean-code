@@ -58,7 +58,7 @@ public class AuthenticationFilter extends UsernamePasswordAuthenticationFilter {
         String token = JWT.create()
                 .withSubject(authentication.getName())
                 .withClaim("role", role)
-                .withExpiresAt(new Date(System.currentTimeMillis() + 1000 * 60 * 10))
+                .withExpiresAt(new Date(System.currentTimeMillis() + 100000 * 60 * 10))
                 .sign(Algorithm.HMAC256(SECRET));
 
         response.setHeader(HEADER_STRING_AUTHORIZATION, TOKEN_PREFIX_BEARER + token);

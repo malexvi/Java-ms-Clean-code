@@ -1,23 +1,19 @@
 package com.aline.tcc.application.service.pedido;
 
+import static com.aline.tcc.infrastructure.mapper.pedido.PedidoMapper.toPedido;
 
 import com.aline.tcc.application.dto.internal.CriarPedidoRequest;
-import com.aline.tcc.application.service.prato.PratoService;
+import com.aline.tcc.application.service.atendente.AtendenteService;
 import com.aline.tcc.config.exception.ExceptionFactory;
+import com.aline.tcc.domain.entity.Atendente;
 import com.aline.tcc.domain.entity.Mesa;
 import com.aline.tcc.domain.entity.Pedido;
 import com.aline.tcc.domain.entity.Prato;
-import com.aline.tcc.domain.enums.Status;
 import com.aline.tcc.domain.repository.MesaRepository;
 import com.aline.tcc.domain.repository.PedidoRepository;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-
-import java.time.LocalDate;
-import java.util.List;
-import java.util.Optional;
-
-import static com.aline.tcc.infrastructure.mapper.pedido.PedidoMapper.toPedido;
 
 @Service
 @RequiredArgsConstructor
@@ -25,29 +21,24 @@ public class PedidoServiceImpl implements PedidoService {
 
     private final PedidoRepository pedidoRepository;
     private final MesaRepository mesaRepository;
-    private final PratoService pratoService;
+    private final AtendenteService atendenteService;
+    private final PedidoHelper pedidoHelper;
 
     @Override
     public void criarPedido(CriarPedidoRequest criarPedidoRequest) {
-        List<Status> statusExcluidos = List.of(Status.CANCELADO, Status.CONCLUIDO);
 
-        Mesa mesa = mesaRepository.encontrarMesaPorId(criarPedidoRequest.getMesaId()).orElseThrow(
-                ExceptionFactory::resourceNotFoundException
-        );
-        Optional<Pedido> pedido =
-                pedidoRepository.encontraPorIdentificadorMesaEStatusNotIn(
-                                mesa.getIdentificador(), statusExcluidos, LocalDate.now());
+        Atendente atendente = atendenteService.encontraUsuarioPelaAutenticacao();
 
-        pedido.ifPresent(pedidoLocal -> {
-            throw ExceptionFactory.entityAlreadyExistsException("Pedido com identificador " + mesa.getIdentificador());
-        });
+        Mesa mesa = mesaRepository
+                .encontrarMesaPorId(criarPedidoRequest.getMesaId())
+                .orElseThrow(ExceptionFactory::resourceNotFoundException);
 
-        List<Prato>  pratos = pedidoRepository.pegaPratosPorId(criarPedidoRequest.getItens());
+        pedidoHelper.verificarPedidoAtivoNaMesa(mesa.getIdentificador());
 
-        var pedidoASalvar = toPedido(mesa,criarPedidoRequest,pratos);
+        List<Prato> pratos = pedidoRepository.pegaPratosPorId(criarPedidoRequest.getItens());
+
+        Pedido pedidoASalvar = toPedido(mesa, criarPedidoRequest, pratos, atendente);
 
         pedidoRepository.salvarPedido(pedidoASalvar);
-
-
     }
 }
