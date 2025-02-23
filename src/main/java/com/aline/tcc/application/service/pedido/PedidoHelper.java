@@ -23,8 +23,7 @@ public class PedidoHelper {
                 identificador, statusExcluidos, LocalDate.now());
 
         pedido.ifPresent(pedidoLocal -> {
-            throw ExceptionFactory.entityAlreadyExistsException(
-                    ": Pedido já existe pedido ativo para esta mesa (TODO - CRIAR EXCEPTION MAIS DETALHADA)");
+            throw ExceptionFactory.jaExistemPratosAtivosNaMesaException(identificador);
         });
     }
 }

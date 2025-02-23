@@ -60,8 +60,6 @@ public class PratoServiceImplTest {
 
         when(pratoRepository.encontrarPorNome(nomeNormalizado)).thenReturn(Optional.empty());
 
-        Prato prato = Prato.builder().name(nomeNormalizado).build();
-
         doNothing().when(pratoRepository).salvar(any(Prato.class));
 
         pratoService.salvar(CriarPratoRequest.builder().name(name).build());

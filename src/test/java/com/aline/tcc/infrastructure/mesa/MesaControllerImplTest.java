@@ -83,11 +83,12 @@ public class MesaControllerImplTest {
     @Test
     @WithMockUser
     void testEditarMesa_whenMesaEditRequestIsInvalid_thenReturns400() throws Exception {
+        Long mesaId = 1L;
 
         MesaPatchRequest mesaRequest =
                 MesaPatchRequest.builder().identificador("").build();
 
-        mockMvc.perform(patch(MESA)
+        mockMvc.perform(patch(MESA + "/{mesaId}", mesaId)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(mesaRequest)))
                 .andExpect(status().isBadRequest());
@@ -96,11 +97,12 @@ public class MesaControllerImplTest {
     @Test
     @WithMockUser
     void testEditarMesa_whenMesaEditRequestIsValid_thenReturns201() throws Exception {
+        Long mesaId = 1L;
 
         MesaPatchRequest mesaRequest =
                 MesaPatchRequest.builder().identificador("MESA001").build();
 
-        mockMvc.perform(patch(MESA)
+        mockMvc.perform(patch(MESA + "/{mesaId}", mesaId)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(mesaRequest)))
                 .andExpect(status().isNoContent());

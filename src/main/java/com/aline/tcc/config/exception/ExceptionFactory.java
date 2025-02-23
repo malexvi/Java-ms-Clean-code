@@ -26,4 +26,13 @@ public class ExceptionFactory {
 
         return new EntityAlreadyExistsException(title, detail);
     }
+
+    public static EntityAlreadyExistsException jaExistemPratosAtivosNaMesaException(String identificador) {
+        String title = messageSourceAccessor.getMessage(
+                ERROR_MESA_JA_EXISTE_COM_PEDIDOS_ATIVOS_TITLE, new Object[] {identificador});
+        String detail = messageSourceAccessor.getMessage(
+                ERROR_MESA_JA_EXISTE_COM_PEDIDOS_ATIVOS_DETAIL, new Object[] {identificador});
+
+        return new EntityAlreadyExistsException(title, detail);
+    }
 }

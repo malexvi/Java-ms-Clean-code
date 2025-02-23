@@ -26,17 +26,13 @@ public class MesaBuilder {
                 .build();
     }
 
-    private static List<CriarPratoRequest> criarPratos() {
-        return List.of(criarPrato("Carne", "Carne de boi"), criarPrato("Frango", "Frango assado"));
-    }
-
     private static CriarPratoRequest criarPrato(String name, String description) {
         return CriarPratoRequest.builder()
                 .name(name)
                 .description(description)
                 .price(10.0)
                 .disponivel(true)
-                .categoria(Categoria.SALGADO)
+                .categoria(Categoria.PRINCIPAL)
                 .build();
     }
 }

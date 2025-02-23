@@ -5,9 +5,11 @@ import lombok.Getter;
 
 @Getter
 public enum Categoria {
-    SALGADO("Salgado"),
-    DOCE("Doce"),
-    BEBIDA("Bebida");
+    ENTRADA("ENTRADA"),
+    PRINCIPAL("PRATO_PRINCIPAL"),
+    ACOMPANHAMENTO("ACOMPANHAMENTO"),
+    SOBREMESA("SOBREMESA"),
+    BEBIDA("BEBIDA");
 
     private final String descricao;
 

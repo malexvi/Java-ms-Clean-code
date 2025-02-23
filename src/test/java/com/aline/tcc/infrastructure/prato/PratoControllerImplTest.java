@@ -57,7 +57,7 @@ public class PratoControllerImplTest {
                 .name("Prato Teste")
                 .description("Descrição do Prato Teste")
                 .price(10.0)
-                .categoria(Categoria.SALGADO)
+                .categoria(Categoria.BEBIDA)
                 .build();
         String requestBody = objectMapper.writeValueAsString(request);
 
@@ -89,7 +89,7 @@ public class PratoControllerImplTest {
                 .name("Prato Teste")
                 .description("Descrição do Prato Teste")
                 .price(10.0)
-                .categoria(Categoria.SALGADO)
+                .categoria(Categoria.BEBIDA)
                 .build();
         String requestBody = objectMapper.writeValueAsString(request);
 
@@ -107,7 +107,7 @@ public class PratoControllerImplTest {
                 .description("Descrição atualizada do prato")
                 .price(20.0)
                 .disponivel(true)
-                .categoria(Categoria.SALGADO)
+                .categoria(Categoria.BEBIDA)
                 .build();
 
         String requestBody = objectMapper.writeValueAsString(request);
@@ -130,7 +130,7 @@ public class PratoControllerImplTest {
                 .description("Descrição do prato inexistente")
                 .price(15.0)
                 .disponivel(true)
-                .categoria(Categoria.SALGADO)
+                .categoria(Categoria.BEBIDA)
                 .build();
 
         String requestBody = objectMapper.writeValueAsString(request);

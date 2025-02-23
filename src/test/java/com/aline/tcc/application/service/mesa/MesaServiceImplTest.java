@@ -47,39 +47,6 @@ public class MesaServiceImplTest {
         mesa = MesaBuilder.mesaRegistrationRequest();
     }
 
-    /*
-        @Test
-        void testCadastrarPedido_whenNotExists_thenSaveMesa() {
-            Atendente atendente = new Atendente();
-
-            List<Status> statusExcluidos = List.of(Status.CANCELADO, Status.CONCLUIDO);
-
-            when(atendenteService.encontraUsuarioPelaAutenticacao()).thenReturn(atendente);
-            when(pedidoRepository.encontraPorIdentificadorMesaEStatusNotIn(anyString(), eq(statusExcluidos)))
-                    .thenReturn(Collections.emptyList());
-
-            mesaService.cadastrar(mesa);
-
-            verify(mesaRepository).salvar(any(Mesa.class));
-        }
-    */
-
-    /*    @Test
-    void testCadastrarPedido_whenExists_thenThrowEntityAlreadyExistsException() {
-        Atendente atendente = new Atendente();
-
-        List<Status> statusExcluidos = List.of(Status.CANCELADO, Status.CONCLUIDO);
-
-        Pedido pedidoExistente = new Pedido();
-        pedidoExistente.setStatus(Status.PENDENTE);
-
-        when(atendenteService.encontraUsuarioPelaAutenticacao()).thenReturn(atendente);
-        when(pedidoRepository.encontraPorIdentificadorMesaEStatusNotIn(anyString(), eq(statusExcluidos)))
-                .thenReturn(List.of(pedidoExistente));
-
-        assertThrows(EntityAlreadyExistsException.class, () -> mesaService.cadastrar(mesa));
-    }*/
-
     @Test
     void testCriarMesa_whenMesaExistsByIdentificador_thenThrowEntityAlreadyExistsException() {
         var mesaRequest = MesaRegistrationRequest.builder().identificador("123").build();
@@ -101,37 +68,28 @@ public class MesaServiceImplTest {
     }
 
     @Test
-    void testEditarMesa_whenMesaNotExistsByIdentificador_thenThrowResourceNotFoundException() {
-        Long id = 1L;
+    void testEditarMesa_whenMesaNotExists_thenThrowResourceNotFoundException() {
+        MesaRegistrationRequest request = MesaRegistrationRequest.builder().build();
 
-        var mesaRequest = MesaRegistrationRequest.builder().identificador("123").build();
+        when(mesaRepository.encontrarMesaPorId(1L)).thenReturn(Optional.empty());
 
-        when(mesaRepository.encontrarPorIdentificador("123")).thenReturn(Optional.empty());
-
-        assertThrows(ResourceNotFoundException.class, () -> mesaService.atualizarMesa(id, mesaRequest));
+        assertThrows(ResourceNotFoundException.class, () -> mesaService.atualizarMesa(1L, request));
+        verify(mesaRepository, never()).salvar(any(Mesa.class));
     }
 
     @Test
-    void testEditarMesa_whenMesaExistsByIdentificador_thenSaveMesa() {
+    void testEditarMesa_wheMesaExists_thenEditMesa() {
+        Mesa mesa = Mesa.builder().id(1L).identificador("MESA001").build();
+        MesaRegistrationRequest request =
+                MesaRegistrationRequest.builder().identificador("MESA002").build();
 
-        Long id = 1L;
+        when(mesaRepository.encontrarMesaPorId(mesa.getId())).thenReturn(Optional.of(mesa));
 
-        var mesaRequest = MesaRegistrationRequest.builder().identificador("123").build();
+        mesaService.atualizarMesa(1L, request);
 
-        when(mesaRepository.encontrarPorIdentificador("123")).thenReturn(Optional.of(new Mesa()));
-
-        mesaService.atualizarMesa(id, mesaRequest);
-
-        verify(mesaRepository).salvar(any(Mesa.class));
+        verify(mesaRepository)
+                .salvar(argThat(mesaSalva -> mesaSalva.getIdentificador().equals(request.getIdentificador())));
     }
-
-    /*    @Override
-    public MesaPedidoGetResponse obterTodosPedidosPorMesa(Long mesaId) {
-
-        Mesa mesa = mesaRepository.encontrarMesaPorId(mesaId).orElseThrow(ExceptionFactory::resourceNotFoundException);
-
-        return toMesaGet(mesa);
-    }*/
 
     @Test
     void testObterTodosPedidosPorMesa_whenMesaNotExists_thenThrowResourceNotFoundException() {
@@ -147,7 +105,7 @@ public class MesaServiceImplTest {
                 .name("Pizza")
                 .preco(25.0)
                 .description("Descrição do Prato Teste")
-                .categoria(Categoria.SALGADO)
+                .categoria(Categoria.BEBIDA)
                 .build();
 
         Pedido pedido = Pedido.builder()

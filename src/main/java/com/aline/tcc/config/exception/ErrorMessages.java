@@ -12,4 +12,10 @@ public class ErrorMessages {
 
     public static final String VALIDATION_ERROR_TITLE = "validation-error.title";
     public static final String VALIDATION_ERROR_DETAIL = "validation-error.detail";
+
+    // mesa
+    public static final String ERROR_MESA_JA_EXISTE_COM_PEDIDOS_ATIVOS_TITLE =
+            "error.mesa.ja-existe-pedidos-ativos.title";
+    public static final String ERROR_MESA_JA_EXISTE_COM_PEDIDOS_ATIVOS_DETAIL =
+            "error.mesa.ja-existe-pedidos-ativos.detail";
 }
