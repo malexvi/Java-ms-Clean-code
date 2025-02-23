@@ -173,3 +173,32 @@ public class AtendenteController {
 | **Infrastructure** | Implementações técnicas (banco de dados, APIs externas) | `infrastructure/repository/AtendenteRepositoryImpl.java` |
 
 ---
+Na Arquitetura Limpa, o fluxo entre as camadas e a razão pela qual o *domain* não é a camada final tem a ver com a separação de responsabilidades e com o princípio da *dependência invertida*.
+
+### Visão do fluxo:
+
+1. **Presentation**: Recebe as requisições HTTP, e é onde estão os controladores que lidam com o tráfego de entrada. Aqui, o controlador não deveria ter a lógica de negócio, mas sim depender de um serviço na camada *application* (como você já fez com a interface `AtendenteService`). O controller simplesmente delega para a camada de aplicação.
+
+2. **Application**: Esta camada contém a lógica de negócio e as regras do sistema. Ela deve conhecer as interfaces definidas na camada *domain*, mas não as implementações concretas. Ela depende de interfaces definidas no *domain* para realizar operações, como `AtendenteRepository`.
+
+3. **Domain**: Aqui, você define apenas as interfaces dos repositórios e outras regras de negócio específicas. O *domain* nunca depende de detalhes de implementação de banco ou frameworks como o Spring. Ele é totalmente abstrato, visando representar as entidades e comportamentos do seu sistema de forma pura. O *domain* é como um contrato que as outras camadas precisam seguir.
+
+4. **Infrastructure**: Esta camada implementa as interfaces definidas no *domain*. Aqui, você lida com as interações reais com o banco de dados, APIs externas, e outros detalhes técnicos. Como o Spring injeta as dependências na camada *application*, a *infrastructure* fornece a implementação concreta das interfaces do *domain* (ex: `AtendenteRepositoryImpl` que interage com o banco de dados).
+
+### Por que o *domain* não é a última camada?
+
+O *domain* é colocado antes de *infrastructure* para garantir que o sistema seja agnóstico a detalhes técnicos. O *domain* contém apenas as regras essenciais e contratos do sistema, sem saber como as coisas são implementadas (sem dependências externas). Dessa forma, se você precisar mudar a tecnologia de persistência (de um banco relacional para NoSQL, por exemplo), ou até mesmo mudar o framework, isso não afetará as camadas superiores, já que elas só se comunicam com o *domain* através de interfaces.
+
+**Recapitulando seu fluxo**:
+
+1. O controlador (presentation) chama o serviço (application), que contém as regras de negócio.
+2. O serviço usa interfaces do *domain* (ex: `AtendenteRepository`), mas não depende de implementações concretas.
+3. A camada de *infrastructure* fornece a implementação concreta do repositório (ex: `AtendenteRepositoryImpl`), utilizando o banco de dados real.
+
+### Dicas:
+
+- **Evite** a camada *application* depender diretamente de implementações do banco de dados. Ela deve depender apenas de interfaces do *domain*.
+- A camada *infrastructure* deve ser a única a conhecer detalhes de banco de dados, frameworks, etc.
+- O *domain* é o núcleo da sua aplicação. Ele deve ser o mais isolado possível de frameworks e tecnologias externas.
+
+Esse modelo permite que você troque, por exemplo, o mecanismo de persistência ou até o framework web sem impactar a maior parte da lógica da aplicação.
