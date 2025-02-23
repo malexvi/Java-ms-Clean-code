@@ -9,7 +9,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-@Entity(name = "pedido")
+@Entity
+@Table(name = "pedido")
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
@@ -24,6 +25,7 @@ public class Pedido {
     @Column(name = "data_pedido")
     private LocalDate dataPedido;
 
+    @Enumerated(EnumType.STRING)
     private Status status;
 
     @Column(name = "preco_total")

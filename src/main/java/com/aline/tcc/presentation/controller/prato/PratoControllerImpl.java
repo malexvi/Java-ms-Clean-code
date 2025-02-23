@@ -19,7 +19,7 @@ public class PratoControllerImpl implements PratoController {
 
     @Override
     public void cadastrarVariosPratos(List<CriarPratoRequest> requests) {
-        pratoService.salvarTodos(requests);
+        pratoService.salvarTodosPratos(requests);
     }
 
     @Override

@@ -17,5 +17,5 @@ public class PedidoRegistrationRequest {
     private String observacoes;
 
     @Valid
-    private List<CriarPratoRequest> pratos;
+    private List<Long> pratosIds;
 }

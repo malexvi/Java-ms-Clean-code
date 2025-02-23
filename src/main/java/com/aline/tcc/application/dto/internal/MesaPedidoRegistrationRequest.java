@@ -2,7 +2,7 @@ package com.aline.tcc.application.dto.internal;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -13,9 +13,9 @@ import lombok.Data;
 @AllArgsConstructor
 public class MesaPedidoRegistrationRequest {
 
-    @Schema(description = "Identificador único da mesa", example = "MESA001")
-    @NotBlank(message = "O identificador da mesa é obrigatório")
-    private String identificador;
+    @Schema(description = "Id único da mesa", example = "1")
+    @NotNull(message = "O id da mesa é obrigatório")
+    private Long mesaId;
 
     @Schema(description = "Lista de pedidos associados à mesa")
     @Valid

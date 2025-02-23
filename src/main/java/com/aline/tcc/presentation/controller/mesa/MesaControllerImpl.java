@@ -1,7 +1,6 @@
 package com.aline.tcc.presentation.controller.mesa;
 
 import com.aline.tcc.application.dto.internal.MesaPedidoGetResponse;
-import com.aline.tcc.application.dto.internal.MesaPedidoRegistrationRequest;
 import com.aline.tcc.application.dto.internal.MesaRegistrationRequest;
 import com.aline.tcc.application.service.mesa.MesaService;
 import lombok.AllArgsConstructor;
@@ -25,13 +24,8 @@ public class MesaControllerImpl implements MesaController {
     }
 
     @Override
-    public void atualizarMesa(MesaRegistrationRequest request) {
-        mesaService.atualizarMesa(request);
-    }
-
-    @Override
-    public void criarPedidoPorMesa(MesaPedidoRegistrationRequest request) {
-        mesaService.cadastrar(request);
+    public void atualizarMesa(Long id, MesaRegistrationRequest request) {
+        mesaService.atualizarMesa(id, request);
     }
 
     @Override
