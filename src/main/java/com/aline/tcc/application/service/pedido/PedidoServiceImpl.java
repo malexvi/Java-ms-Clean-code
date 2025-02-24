@@ -3,6 +3,7 @@ package com.aline.tcc.application.service.pedido;
 import static com.aline.tcc.infrastructure.mapper.pedido.PedidoMapper.toPedido;
 
 import com.aline.tcc.application.dto.internal.CriarPedidoRequest;
+import com.aline.tcc.application.dto.internal.ResumoPedidosResponse;
 import com.aline.tcc.application.service.atendente.AtendenteService;
 import com.aline.tcc.config.exception.ExceptionFactory;
 import com.aline.tcc.domain.entity.Atendente;
@@ -40,5 +41,10 @@ public class PedidoServiceImpl implements PedidoService {
         Pedido pedidoASalvar = toPedido(mesa, criarPedidoRequest, pratos, atendente);
 
         pedidoRepository.salvarPedido(pedidoASalvar);
+    }
+
+    @Override
+    public List<ResumoPedidosResponse> resumoDeProdutosDoDia() {
+        return pedidoRepository.gerarResumoPedidos();
     }
 }

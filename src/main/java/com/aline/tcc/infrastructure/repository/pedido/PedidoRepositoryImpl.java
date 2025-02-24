@@ -1,5 +1,6 @@
 package com.aline.tcc.infrastructure.repository.pedido;
 
+import com.aline.tcc.application.dto.internal.ResumoPedidosResponse;
 import com.aline.tcc.domain.entity.Pedido;
 import com.aline.tcc.domain.entity.Prato;
 import com.aline.tcc.domain.enums.Status;
@@ -31,5 +32,10 @@ public class PedidoRepositoryImpl implements PedidoRepository {
     @Override
     public List<Prato> pegaPratosPorId(List<Long> ids) {
         return jpaPedidoRepository.findPratosByIds(ids);
+    }
+
+    @Override
+    public List<ResumoPedidosResponse> gerarResumoPedidos() {
+        return jpaPedidoRepository.gerarResumoPedidosPorDia();
     }
 }

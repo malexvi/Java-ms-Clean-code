@@ -4,9 +4,7 @@ import com.aline.tcc.domain.enums.Status;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
-import jakarta.validation.constraints.NotEmpty;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 import java.util.List;
 import lombok.*;
 
@@ -17,7 +15,8 @@ import lombok.*;
 public class CriarPedidoRequest {
 
     @Schema(description = "ID da mesa", example = "1")
-    // @NotBlank(message = "O ID da mesa é obrigatório.")
+    @NotNull(message = "O ID da mesa é obrigatório.")
+    @Positive(message = "O ID da mesa deve ser um número positivo.")
     private Long mesaId;
 
     @Schema(description = "Status do pedido", example = "PENDENTE")

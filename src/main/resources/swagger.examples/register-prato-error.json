@@ -1,0 +1,10 @@
+{
+  "type": "error",
+  "title": "Erro de validação",
+  "detail": "Os dados fornecidos não são válidos. Verifique os campos e tente novamente.",
+  "errors": {
+    "itens": "É necessário informar ao menos um prato no pedido.",
+    "mesaId": "O ID da mesa deve ser um número positivo.",
+    "status": "O Status é obrigatório."
+  }
+}

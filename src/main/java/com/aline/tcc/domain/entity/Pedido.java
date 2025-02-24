@@ -42,10 +42,6 @@ public class Pedido {
     @OneToMany(mappedBy = "pedido", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     private List<ItemPedido> itens;
 
-    public void adicionarItem(ItemPedido item) {
-        itens.add(item);
-    }
-
     public void calcularPrecoTotal() {
         precoTotal = itens.stream().mapToDouble(ItemPedido::getPrecoTotal).sum();
     }

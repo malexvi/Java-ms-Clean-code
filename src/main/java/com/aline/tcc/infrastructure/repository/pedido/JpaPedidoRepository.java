@@ -1,5 +1,6 @@
 package com.aline.tcc.infrastructure.repository.pedido;
 
+import com.aline.tcc.application.dto.internal.ResumoPedidosResponse;
 import com.aline.tcc.domain.entity.Pedido;
 import com.aline.tcc.domain.entity.Prato;
 import com.aline.tcc.domain.enums.Status;
@@ -22,4 +23,14 @@ public interface JpaPedidoRepository extends CrudRepository<Pedido, Long> {
 
     @Query("SELECT p FROM Prato p WHERE p.id IN :ids")
     List<Prato> findPratosByIds(List<Long> ids);
+
+    @Query(
+            """
+                SELECT new com.aline.tcc.application.dto.internal.ResumoPedidosResponse(
+                    p.dataPedido, COUNT(p), SUM(p.precoTotal))
+                FROM Pedido p
+                GROUP BY p.dataPedido
+                ORDER BY p.dataPedido DESC
+            """)
+    List<ResumoPedidosResponse> gerarResumoPedidosPorDia();
 }

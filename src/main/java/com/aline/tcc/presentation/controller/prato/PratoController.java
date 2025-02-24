@@ -123,12 +123,8 @@ public interface PratoController {
             description = "Editar um prato",
             responses = {
                 @ApiResponse(
-                        description = "",
                         responseCode = "204",
-                        content =
-                                @Content(
-                                        schema = @Schema(implementation = Void.class),
-                                        examples = @ExampleObject(name = "no_content", ref = NO_CONTENT_RESPONSE))),
+                        content = @Content(examples = @ExampleObject(name = "no_content", ref = NO_CONTENT_RESPONSE))),
                 @ApiResponse(
                         description = "Validation error",
                         responseCode = "400",
@@ -176,7 +172,6 @@ public interface PratoController {
             description = "Desativar um prato",
             responses = {
                 @ApiResponse(
-                        description = "",
                         responseCode = "204",
                         content =
                                 @Content(
@@ -226,10 +221,9 @@ public interface PratoController {
 
     @Operation(
             summary = "Deletar um prato",
-            description = "Deletar um prato",
+            description = "Deletar um prato (APENAS ADMINISTRADORES PODEM ACESSAR ESTA ROTA)",
             responses = {
                 @ApiResponse(
-                        description = "",
                         responseCode = "204",
                         content =
                                 @Content(

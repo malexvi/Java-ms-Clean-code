@@ -9,7 +9,6 @@ import java.util.stream.Collectors;
 public class PedidoMapper {
 
     public static Pedido toPedido(Mesa mesa, CriarPedidoRequest request, List<Prato> pratos, Atendente atendente) {
-        // 🍝 Cria o pedido sem os itens para depois associá-los
         Pedido pedido = Pedido.builder()
                 .status(request.getStatus())
                 .observacoes(request.getObservacoes())
@@ -18,14 +17,11 @@ public class PedidoMapper {
                 .mesa(mesa)
                 .build();
 
-        // 📝 Converte a lista de pratos em itens do pedido
-        List<ItemPedido> itensPedido = pratos.stream()
-                .map(prato -> new ItemPedido(prato, 1, pedido)) // Quantidade default = 1
-                .collect(Collectors.toList());
+        List<ItemPedido> itensPedido =
+                pratos.stream().map(prato -> new ItemPedido(prato, 1, pedido)).collect(Collectors.toList());
 
-        // Associa os itens ao pedido
         pedido.setItens(itensPedido);
-        pedido.calcularPrecoTotal(); // 💸 Calcula o preço total
+        pedido.calcularPrecoTotal();
 
         return pedido;
     }
