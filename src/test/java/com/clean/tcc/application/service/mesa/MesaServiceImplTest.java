@@ -10,7 +10,6 @@ import com.clean.tcc.application.dto.internal.MesaRegistrationRequest;
 import com.clean.tcc.application.service.atendente.AtendenteService;
 import com.clean.tcc.config.exception.exeptions.EntityAlreadyExistsException;
 import com.clean.tcc.config.exception.exeptions.ResourceNotFoundException;
-import com.aline.tcc.domain.entity.*;
 import com.clean.tcc.domain.entity.*;
 import com.clean.tcc.domain.enums.Categoria;
 import com.clean.tcc.domain.enums.Status;

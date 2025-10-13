@@ -2,10 +2,10 @@ spring:
   profiles:
     active: dev
   application:
-    name: ${SPRING_APP_NAME:AlineTcc}
+    name: ${SPRING_APP_NAME:Clean}
     version: ${SPRING_APP_VERSION:1.0.0}
   datasource:
-    url: jdbc:postgresql://${DATABASE_HOST:localhost}:${DATABASE_PORT:5432}/${DATABASE_NAME:AlineTcc}
+    url: jdbc:postgresql://${DATABASE_HOST:localhost}:${DATABASE_PORT:5432}/${DATABASE_NAME:Clean}
     username: ${DATABASE_USERNAME:postgres}
     password: ${DATABASE_PASSWORD:postgres}
   jpa:

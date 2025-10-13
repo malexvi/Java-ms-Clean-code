@@ -8,7 +8,7 @@
         <version>3.4.2</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
-    <groupId>com.aline</groupId>
+    <groupId>com.clean</groupId>
     <artifactId>tcc</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>tcc</name>
