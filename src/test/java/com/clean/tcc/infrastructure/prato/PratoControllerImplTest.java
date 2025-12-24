@@ -2,6 +2,7 @@ package com.clean.tcc.infrastructure.prato;
 
 import static com.clean.tcc.config.constants.PathConstants.PRATO;
 import static org.hamcrest.Matchers.hasKey;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -10,6 +11,7 @@ import com.clean.tcc.application.dto.internal.CriarPratoRequest;
 import com.clean.tcc.application.service.prato.PratoService;
 import com.clean.tcc.config.exception.exeptions.ResourceNotFoundException;
 import com.clean.tcc.domain.enums.Categoria;
+import com.clean.tcc.presentation.controller.prato.PratoControllerImpl;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.transaction.Transactional;
 import org.junit.jupiter.api.BeforeEach;
@@ -17,7 +19,9 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.support.MessageSourceAccessor;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers;
@@ -26,7 +30,8 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
 
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+//@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@WebMvcTest(PratoControllerImpl.class)
 @AutoConfigureMockMvc
 public class PratoControllerImplTest {
 
@@ -41,6 +46,9 @@ public class PratoControllerImplTest {
     @MockitoBean
     private PratoService pratoService;
 
+    @MockitoBean
+    private MessageSourceAccessor messageSourceAccessor;
+
     @BeforeEach
     public void setup() {
         mockMvc = MockMvcBuilders.webAppContextSetup(context)
@@ -50,7 +58,7 @@ public class PratoControllerImplTest {
 
     @Test
     @WithMockUser
-    @Transactional
+    //@Transactional
     void testRegisterPrato_whenValidRequest_thenReturnCreatedStatus() throws Exception {
 
         CriarPratoRequest request = CriarPratoRequest.builder()
@@ -61,7 +69,9 @@ public class PratoControllerImplTest {
                 .build();
         String requestBody = objectMapper.writeValueAsString(request);
 
-        mockMvc.perform(post("/prato").contentType(MediaType.APPLICATION_JSON).content(requestBody))
+        mockMvc.perform(post("/prato").contentType(MediaType.APPLICATION_JSON)
+                        .content(requestBody)
+                        .with(csrf()))
                 .andExpect(status().isCreated());
     }
 
@@ -74,7 +84,9 @@ public class PratoControllerImplTest {
 
         String[] invalidFields = {"name", "description", "price", "categoria"};
 
-        var resultActions = mockMvc.perform(post(PRATO).content(requestJson).contentType(MediaType.APPLICATION_JSON))
+        var resultActions = mockMvc.perform(post(PRATO).content(requestJson)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .with(csrf()))
                 .andExpect(status().isBadRequest());
 
         for (String invalidParam : invalidFields) {
@@ -93,7 +105,8 @@ public class PratoControllerImplTest {
                 .build();
         String requestBody = objectMapper.writeValueAsString(request);
 
-        mockMvc.perform(post(PRATO).contentType(MediaType.APPLICATION_JSON).content(requestBody))
+        mockMvc.perform(post(PRATO).contentType(MediaType.APPLICATION_JSON).
+                        content(requestBody))
                 .andExpect(status().isForbidden());
     }
 
@@ -114,6 +127,7 @@ public class PratoControllerImplTest {
 
         mockMvc.perform(patch(PRATO + "/{pratoId}", pratoId)
                         .contentType(MediaType.APPLICATION_JSON)
+                        .with(csrf())
                         .content(requestBody))
                 .andExpect(status().isNoContent());
 
@@ -141,6 +155,7 @@ public class PratoControllerImplTest {
 
         mockMvc.perform(patch(PRATO + "/{pratoId}", pratoId)
                         .contentType(MediaType.APPLICATION_JSON)
+                        .with(csrf())
                         .content(requestBody))
                 .andExpect(status().isNotFound());
     }
@@ -155,7 +170,9 @@ public class PratoControllerImplTest {
                 .deletarPrato(pratoId);
 
         try {
-            mockMvc.perform(delete(PRATO + "/{pratoId}", pratoId).contentType(MediaType.APPLICATION_JSON))
+            mockMvc.perform(delete(PRATO + "/{pratoId}", pratoId)
+                            .contentType(MediaType.APPLICATION_JSON)
+                            .with(csrf()))
                     .andExpect(status().isNotFound());
         } catch (Exception e) {
             e.printStackTrace();
@@ -167,7 +184,9 @@ public class PratoControllerImplTest {
     void testDeletarPrato_whenValidRequest_thenNoContent() throws Exception {
         Long pratoId = 1L;
 
-        mockMvc.perform(delete(PRATO + "/{pratoId}", pratoId).contentType(MediaType.APPLICATION_JSON))
+        mockMvc.perform(delete(PRATO + "/{pratoId}", pratoId).
+                        contentType(MediaType.APPLICATION_JSON)
+                        .with(csrf()))
                 .andExpect(status().isNoContent());
     }
 }
